@@ -7,6 +7,7 @@ import { appearanceTokens, defaultAppearance } from "@/lib/cojeev/appearance-tok
 import { copy, getContent, loadContent, links as fallbackLinks, type Language } from "./content";
 import { DownloadLink } from "./DownloadLink";
 import { TechFilter } from "./TechFilter";
+import { SideProjects } from "./SideProjects";
 import { highlight, jobId, jobTexts, mentions, projectId, projectTexts, usedIn } from "./lib/tech-filter";
 
 function ExternalLink({ href, children, className = "text-link" }: { href: string; children: ReactNode; className?: string }) {
@@ -109,6 +110,8 @@ export function App({ language = "en" }: { language?: Language }) {
         </div>
         <div className="hero-footer"><p>{t.location}</p><p>{t.availability}</p><a href={links.github} target="_blank" rel="noopener noreferrer">{person.githubLabel}</a></div>
       </section>
+
+      <SideProjects data={data.sideProjects} />
 
       <section className="section container experience-section" id="experience" aria-labelledby="experience-title">
         {/* Its own box, so the sticky heading stops where the jobs end instead of riding over the toolkit. */}

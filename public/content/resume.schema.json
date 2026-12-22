@@ -528,6 +528,221 @@
         "additionalProperties": false
       }
     },
+    "sideProjects": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intro": {
+          "type": "string"
+        },
+        "pdfHeading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "type": "object",
+          "properties": {
+            "openStory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "screens": {
+              "type": "string",
+              "minLength": 1
+            },
+            "storyLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "close": {
+              "type": "string",
+              "minLength": 1
+            },
+            "next": {
+              "type": "string",
+              "minLength": 1
+            },
+            "previous": {
+              "type": "string",
+              "minLength": 1
+            },
+            "nextProject": {
+              "type": "string",
+              "minLength": 1
+            },
+            "previousProject": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pause": {
+              "type": "string",
+              "minLength": 1
+            },
+            "play": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slideOf": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cta": {
+              "type": "string",
+              "minLength": 1
+            },
+            "liveCta": {
+              "type": "string",
+              "minLength": 1
+            },
+            "progress": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "openStory",
+            "screens",
+            "storyLabel",
+            "close",
+            "next",
+            "previous",
+            "nextProject",
+            "previousProject",
+            "pause",
+            "play",
+            "slideOf",
+            "cta",
+            "liveCta",
+            "progress"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tech": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pageUrl": {
+                "type": "string",
+                "pattern": "^\\/[^\\s]*$"
+              },
+              "pdfUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "liveUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "icon": {
+                "type": "string",
+                "pattern": "^\\/[^\\s]*$"
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "onAccent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "ground": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "slides": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "pattern": "^\\/[^\\s]*$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "layout": {
+                      "type": "string",
+                      "enum": [
+                        "portrait",
+                        "landscape"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "image",
+                    "alt",
+                    "title",
+                    "text",
+                    "layout"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "summary",
+              "pageUrl",
+              "pdfUrl",
+              "icon",
+              "accent",
+              "onAccent",
+              "ground",
+              "slides"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "heading",
+        "intro",
+        "pdfHeading",
+        "labels",
+        "items"
+      ],
+      "additionalProperties": false
+    },
     "archive": {
       "type": "array",
       "items": {
@@ -641,6 +856,7 @@
     "experience",
     "skills",
     "projects",
+    "sideProjects",
     "archive",
     "credentials",
     "pdf"

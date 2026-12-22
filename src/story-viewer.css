@@ -1,0 +1,82 @@
+/* Story viewer. Always dark: the stories sit on each product's own ground, in either site theme. */
+.story-viewer { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --face-r: 0px; position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; outline: none; color: #f5f5f5; font-family: var(--font-text); overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+.story-viewer :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.story-viewer a:hover { color: inherit; }
+.story-backdrop { position: absolute; inset: 0; background: rgb(8 8 12 / .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.story-layout { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.story-card { flex: none; width: 100%; height: 100%; }
+/* Anchored to the card edges, so neither the card nor the arrows move between projects. */
+.story-nav { display: none; position: absolute; top: calc(50% - 26px); width: 52px; height: 52px; padding: 0; border-radius: 50%; place-items: center; color: #fff; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); cursor: pointer; transition: transform 100ms var(--ease-out), background-color 150ms ease; }
+.story-nav.is-prev { right: calc(50% + var(--card-w) / 2 + 20px); }
+.story-nav.is-next { left: calc(50% + var(--card-w) / 2 + 20px); }
+.story-nav[aria-disabled="true"] { opacity: .3; cursor: default; }
+.story-nav:not([aria-disabled="true"]):active { transform: scale(0.94); }
+.story-stage { position: relative; width: 100%; height: 100%; perspective: 1400px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.story-cube { position: absolute; inset: 0; transform-style: preserve-3d; }
+.story-face { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--face-r); background: var(--ground); container-type: size; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.story-ground { position: absolute; inset: 0; background: radial-gradient(130% 62% at 50% 0%, color-mix(in srgb, var(--accent) 38%, var(--ground)) 0%, var(--ground) 66%), radial-gradient(90% 40% at 50% 100%, color-mix(in srgb, var(--accent) 14%, var(--ground)) 0%, transparent 70%); }
+.story-shade { position: absolute; inset: 0; background: #000; pointer-events: none; opacity: 0; }
+
+.story-slide { position: relative; display: flex; flex-direction: column; gap: 16px; width: 100%; flex: 1 1 0; min-height: 0; padding: calc(76px + env(safe-area-inset-top)) 20px 0; }
+.story-media { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; animation: story-in 200ms var(--ease-out) both; }
+.story-media img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 18px; border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 18px 48px rgb(0 0 0 / .5), 0 0 0 1px rgb(0 0 0 / .4); opacity: 1; transition: opacity 160ms ease-out; pointer-events: none; }
+.story-media img[data-ready="false"] { opacity: 0; }
+.story-slide.is-landscape .story-media { padding-bottom: 4cqh; }
+.story-slide.is-landscape .story-media img { width: 100%; border-radius: 12px; }
+.story-copy { flex: 0 0 auto; margin-top: auto; animation: story-rise 220ms var(--ease-out) 40ms both; }
+.story-copy h2 { font-family: var(--font-display); font-size: clamp(22px, 7.4cqw, 34px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: #fff; }
+.story-copy p { margin-top: 10px; font-size: clamp(15px, 4.3cqw, 18px); line-height: 1.45; color: rgb(245 245 245 / .84); max-width: 46ch; }
+.story-actions { position: relative; flex: none; display: grid; padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); }
+.story-copy .story-cta { margin-top: 14px; }
+.story-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 16px; text-decoration: none; transition: transform 100ms var(--ease-out), filter 150ms ease; }
+.story-cta.is-secondary { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / .45); }
+.story-cta:hover { color: var(--on-accent); }
+.story-cta.is-secondary:hover { color: #fff; }
+.story-cta:active { transform: scale(0.97); }
+
+.story-chrome { position: absolute; inset: 0 0 auto 0; padding: calc(10px + env(safe-area-inset-top)) 12px 28px; background: linear-gradient(rgb(0 0 0 / .55), transparent); transition: opacity 200ms ease-out; pointer-events: none; }
+.story-chrome > * { pointer-events: auto; }
+.story-viewer[data-chrome="hidden"] .story-chrome { opacity: 0; transition-duration: 140ms; }
+.story-bars { display: flex; gap: 4px; }
+.story-bar { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: rgb(255 255 255 / .3); }
+.story-bar-fill { display: block; width: 100%; height: 100%; background: #fff; transform-origin: left center; }
+.story-header { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 8px; }
+.story-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--ground); border: 1px solid rgb(255 255 255 / .3); }
+.story-name { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: -.02em; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+.story-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgb(0 0 0 / .35); cursor: pointer; transition: transform 100ms var(--ease-out), background-color 150ms ease; }
+.story-btn:active { transform: scale(0.94); }
+
+/* Slide step buttons: for keyboard and screen-reader users; they appear only on focus. */
+.story-steps { position: absolute; left: 0; right: 0; bottom: calc(80px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 8px; z-index: 3; pointer-events: none; }
+.story-steps button { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; padding: 0; }
+.story-steps button:focus-visible { position: static; width: auto; height: auto; clip-path: none; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: #111; font: 600 15px var(--font-text); pointer-events: auto; }
+
+@keyframes story-in { from { opacity: .35; } }
+@keyframes story-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes story-fade { from { opacity: 0; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .story-btn:hover, .story-nav:not([aria-disabled="true"]):hover { background: rgb(255 255 255 / .28); }
+  .story-cta:hover { filter: brightness(1.1); }
+}
+
+/* A phone on its side: media and copy sit next to each other. */
+@container (min-aspect-ratio: 1/1) {
+  .story-slide { flex-direction: row; align-items: center; padding-top: calc(64px + env(safe-area-inset-top)); gap: 24px; }
+  .story-media, .story-slide.is-landscape .story-media { flex: 1 1 55%; align-self: stretch; margin: 0; align-items: center; }
+  .story-slide.is-landscape .story-copy, .story-copy { flex: 1 1 45%; margin: 0; }
+}
+
+/* Desktop: a centred 9:16 card, with the neighbouring projects one button away. */
+@media (min-width: 640px) and (min-height: 560px) {
+  .story-viewer { --face-r: 22px; --card-h: min(92dvh, 960px, (100vw - 168px) * 16 / 9); --card-w: calc(var(--card-h) * 9 / 16); }
+  .story-card { height: var(--card-h); width: var(--card-w); }
+  .story-nav { display: grid; }
+  .story-slide, .story-actions { padding-inline: 22px; }
+}
+
+/* Reduced motion: slides cross-fade; nothing travels. These beat the page-wide rule that zeroes durations. */
+@media (prefers-reduced-motion: reduce) {
+  .story-viewer .story-media, .story-viewer .story-copy { animation-name: story-fade !important; animation-duration: 140ms !important; animation-delay: 0s !important; }
+  .story-viewer .story-media img { transition-duration: 140ms !important; }
+}

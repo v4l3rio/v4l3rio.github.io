@@ -28,4 +28,9 @@ for (const language of ["en", "it"]) {
   await writeFile(language === "it" ? "dist/it/index.html" : "dist/index.html", html);
 }
 await writeFile("dist/.nojekyll", "");
+// Project pages live in public/ and are copied as they are: drop the design checker's working files.
+const { readdir, rm } = await import("node:fs/promises");
+for (const entry of await readdir("dist", { recursive: true, withFileTypes: true })) {
+  if (entry.isDirectory() && [".taste-skill", "shots"].includes(entry.name)) await rm(`${entry.parentPath}/${entry.name}`, { recursive: true, force: true });
+}
 console.log("Prerendered English and Italian: content and CV links are readable without JavaScript.");

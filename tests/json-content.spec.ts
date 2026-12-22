@@ -9,7 +9,28 @@ async function pdfText(path: string) {
     const content = await (await document.getPage(index + 1)).getTextContent();
     return content.items.map(item => "str" in item ? item.str : "").join(" ");
   }));
-  return { text: pages.join(" ").replace(/\s+/g, " "), pages: document.numPages };
+  const links = (await Promise.all(Array.from({ length: document.numPages }, async (_, index) =>
+    (await (await document.getPage(index + 1)).getAnnotations()).map(item => item.url as string | undefined)))).flat();
+  return { text: pages.join(" ").replace(/\s+/g, " "), pages: document.numPages, pageTexts: pages, links };
+}
+
+for (const language of ["it", "en"] as const) {
+  test(`${language}: the published PDF is three pages and links personal projects only to their own page`, async () => {
+    const data = getContent(language);
+    const pdf = await pdfText(`dist/cv/${data.pdf.filename}`);
+    expect(pdf.pages).toBe(3);
+    const pageOf = (text: string) => pdf.pageTexts.findIndex(page => page.replace(/\s+/g, " ").includes(text));
+    // Page one is the profile and all the jobs, with the note that closes them; page two opens with the skills.
+    expect(pageOf(data.text.workPrivacy)).toBe(0);
+    expect(pageOf(data.pdf.skillsHeading)).toBe(1);
+    // A heading is never left alone at the foot of a page.
+    expect(pageOf(data.sideProjects.pdfHeading)).toBe(pageOf(data.sideProjects.items[0].category!));
+    expect(pageOf(data.pdf.projectsHeading)).toBe(pageOf(data.projects[0].category));
+    for (const item of data.sideProjects.items) {
+      expect(item.pdfUrl).toBe(`https://v4l3rio.github.io${item.pageUrl}`);
+      expect(pdf.links.filter(link => link?.toLowerCase().includes(item.id))).toEqual([item.pdfUrl]);
+    }
+  });
 }
 
 for (const language of ["it", "en"] as const) {
@@ -44,7 +65,7 @@ test("long JSON content flows onto extra PDF pages and the other language downlo
   await page.getByRole("link", { name: getContent("en").text.italianCV, exact: true }).click();
   const download = await waiting;
   const result = await pdfText((await download.path())!);
-  expect(result.pages).toBeGreaterThan(2);
+  expect(result.pages).toBeGreaterThan(3);
   expect(result.text).toContain("Paragrafo numero 35:");
   expect(result.text).toContain(data.skills[0].label);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

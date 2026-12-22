@@ -1,0 +1,53 @@
+diff --git a/lib/textkit.js b/lib/textkit.js
+index 7bfe0d9a119a8bd1ec98ff0f4827bd6cb3a967a4..f907e2924fb3415887cbe6134560332e891e8994 100644
+--- a/lib/textkit.js
++++ b/lib/textkit.js
+@@ -2736,6 +2736,38 @@ const getNodes = (attributedString, { align }, options) => {
+ const getAttributes = (attributedString) => {
+     return attributedString.runs?.[0]?.attributes || {};
+ };
++/**
++ * Fill each line like a browser does, breaking only at spaces. Knuth & Plass squeezes spaces to fit
++ * one more word, which shows as cramped lines when the text is not justified.
++ * Returns null when a single word is wider than its line.
++ */
++const fillLines = (nodes, widths) => {
++    const breaks = [0];
++    let width = 0;
++    let lastGlue = -1;
++    let widthAtGlue = 0;
++    for (let i = 0; i < nodes.length; i += 1) {
++        const node = nodes[i];
++        if (node.type === 'penalty')
++            continue;
++        const lineLength = widths[Math.min(breaks.length - 1, widths.length - 1)];
++        if (node.type === 'box' && width + node.width > lineLength + 0.01) {
++            if (lastGlue === -1)
++                return null;
++            breaks.push(lastGlue);
++            width -= widthAtGlue;
++            lastGlue = -1;
++            if (width + node.width > widths[Math.min(breaks.length - 1, widths.length - 1)] + 0.01)
++                return null;
++        }
++        width += node.width;
++        if (node.type === 'glue') {
++            lastGlue = i;
++            widthAtGlue = width;
++        }
++    }
++    return breaks;
++};
+ /**
+  * Performs Knuth & Plass line breaking algorithm
+  * Fallbacks to best fit algorithm if latter not successful
+@@ -2752,6 +2784,9 @@ const linebreaker = (options) => {
+         let tolerance = options.tolerance || 4;
+         const attributes = getAttributes(attributedString);
+         const nodes = getNodes(attributedString, attributes, options);
++        const filled = attributes.align === 'justify' ? null : fillLines(nodes, availableWidths);
++        if (filled)
++            return breakLines(attributedString, nodes, filled.slice(1));
+         let breaks = linebreak(nodes, availableWidths, tolerance);
+         // Try again with a higher tolerance if the line breaking failed.
+         while (breaks.length === 0 && tolerance < TOLERANCE_LIMIT) {

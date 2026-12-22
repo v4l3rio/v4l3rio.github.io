@@ -1,3 +1,21 @@
+# Verification, 22 December 2026: project pages and paper CV
+
+- Paddly and Telemetria pages (`public/paddly`, `public/telemetria`, Italian copies under `public/it`), linked from the stories on the home page and from the PDF.
+- PDF restyled: striped band behind the name, highlighted section titles and technologies, three pages in both languages (this replaces the two-page layout described below). Personal projects link only to their own page. Every page was rendered and inspected, and the extracted text reads in order.
+- `patches/@react-pdf__textkit.patch` makes left-aligned lines fill like in a browser instead of squeezing the spaces.
+- `pnpm exec playwright test`: 62 passed. Two timing fixes in the tests: the story card and the archive panel are measured only once they have stopped moving.
+
+# Verification, 15 December 2026: side projects stories
+
+- Added `sideProjects` (heading, intro, viewer labels, PDF heading, items) to both JSON files and the zod schema. `scripts/validate-content.mjs` now also checks that item ids are unique and that every icon, slide image and project page file exists in `public/`.
+- Section between hero and `#experience`: rings are plain links in the prerendered HTML (tested with JavaScript disabled, both languages); with JavaScript a plain click opens the viewer, cmd/ctrl click keeps the link (tested). Seen state is read from localStorage after mount: server HTML and first client render are identical, no hydration warning in the production build.
+- Viewer: phone full screen, desktop 9:16 card with previous/next-project buttons; tap zones (left third back, rest forward), hold to pause with chrome hiding after 450ms, pause/play button, keyboard (arrows, Shift+arrows, PageUp/PageDown, Space, Esc), focus trap, focus returned to the ring, live region "Name, slide x of y", page inert and scroll locked while open, auto-pause when the tab is hidden, next image decoded ahead. Swipe between projects is a 3D cube written straight to `transform` from the pointer (no React state per move), released with the finger's velocity as a spring seed; swipe down tracks 1:1 with the backdrop and card scale derived from the same value; both can be caught mid-flight.
+- Playwright (`tests/stories.spec.ts`, both languages): rings render and link without JS, section order, open/next/previous/Escape/focus return/seen persistence, project switching by keyboard and by the side buttons, CTA href and the paddly.it link on the last slide, pause freezes the bar, no new axe violations with the viewer open at 375 and 1440px, reduced motion (no auto-advance, no pause control, no rotation), auto-advance, swipe down 1:1 then close, modified click keeps the link.
+- Final run: `pnpm exec playwright test` all green (existing 28 tests plus the new ones). `tsc --noEmit` clean. Axe on the page with the new section: no violations in either theme at 320/375/768/1440 (existing layout test covers it, including 44px targets and no overflow).
+- PDF: new "Personal projects" / "Progetti personali" block after the university projects, name + full clickable URL + one-sentence summary per item. Both PDFs stay at 2 pages (were 2) after tightening body line height 12.6 to 11.7pt, page padding 32 to 24pt, section spacing and item gaps; rendered with pdfjs and inspected, the two URLs are real link annotations.
+- Screenshots: `.work/stories/final/` (section at 320/375/768/1440, both languages and themes; viewer phone and desktop; cube mid-drag; both PDFs).
+- Not verified: real touch hardware and Safari (3D cube, `backdrop-filter`, `inert`); the browser Back button does not close the viewer (not implemented); axe was run on the static states, not mid-gesture.
+
 # Verification, 2 October 2026
 
 ## Archive hover correction, 16 October 2026

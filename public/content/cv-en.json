@@ -163,8 +163,7 @@
       "id": "cloud",
       "label": "Google Cloud",
       "value": "Cloud Run, Pub/Sub, BigQuery, Firestore, Cloud Storage, Cloud Tasks, Cloud Scheduler, IAM, Secret Manager, Cloud Monitoring, Cloud Logging, Vertex AI.",
-      "wide": true,
-      "hideInPdf": true
+      "wide": true
     },
     {
       "id": "devops",
@@ -237,6 +236,139 @@
       "team": "Team of 4 · I built the crawler"
     }
   ],
+  "sideProjects": {
+    "heading": "Side projects",
+    "intro": "Two apps I built in my own time, both around Formula 1 and sim racing. Tap the circle to flip through the screens, or open the project page.",
+    "pdfHeading": "Personal projects",
+    "labels": {
+      "openStory": "Opens the story.",
+      "screens": "Screens",
+      "storyLabel": "{name} story",
+      "close": "Close story",
+      "next": "Next slide",
+      "previous": "Previous slide",
+      "nextProject": "Next project",
+      "previousProject": "Previous project",
+      "pause": "Pause story",
+      "play": "Play story",
+      "slideOf": "{name}, slide {current} of {total}",
+      "cta": "See the full project",
+      "liveCta": "Open paddly.it",
+      "progress": "Story progress"
+    },
+    "items": [
+      {
+        "id": "paddly",
+        "name": "Paddly",
+        "summary": "Fantasy Formula 1 web app for private leagues of friends, scored from real timing data.",
+        "category": "Fantasy Formula 1",
+        "tech": "TypeScript · Next.js · Firebase · Cloud Run · Terraform",
+        "description": "Web app for private leagues of friends that I designed, built and deployed on my own. It reads OpenF1 timing data, works out driver points and prices, and recalculates them when a penalty changes the result. In beta for about a year, with 8 people playing in 2 leagues.",
+        "pageUrl": "/paddly/",
+        "pdfUrl": "https://v4l3rio.github.io/paddly/",
+        "liveUrl": "https://paddly.it",
+        "icon": "/stories/paddly-icon.svg",
+        "accent": "#c9120c",
+        "onAccent": "#ffffff",
+        "ground": "#0d0d14",
+        "slides": [
+          {
+            "image": "/paddly/media/standings.webp",
+            "alt": "Paddly league page: standings of eight players with Marco first on 945 points and the user second on 848, then a card for the next race, the British Grand Prix at Silverstone, with a button to review the picks.",
+            "title": "Your league, race by race",
+            "text": "A private championship for your group of friends: standings, the next race and every past result.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/market.webp",
+            "alt": "Paddly team market: a list of drivers with prices in credits and recent changes, four drivers ticked, captain marked +20%, and a confirm button below.",
+            "title": "Five drivers, 400 credits",
+            "text": "Build a team of five within the budget and pick a captain who scores 1.2 times. Prices move after every weekend.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/predictions.webp",
+            "alt": "Paddly predictions screen with a seven-pick list: winner, second, third, fastest lap, last classified and top team, with the scoring rules above.",
+            "title": "Predict the race",
+            "text": "Podium, fastest lap, last place and top team: +5 for each right pick, -2 for a wrong one, +8 for the full podium.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/live-team.webp",
+            "alt": "Paddly weekend page: a countdown of 2 days 3 hours to the first practice session, the weekend schedule from practice to race, and the user's team with 91 credits left.",
+            "title": "The weekend, live",
+            "text": "A countdown to the next session, the full schedule and your team. The lineup locks before the weekend.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/score-breakdown.webp",
+            "alt": "Paddly points breakdown for one race: +134 base driver points, +12 captain bonus and -7 from predictions make +139, then each driver's points below.",
+            "title": "Every point explained",
+            "text": "Base points, captain bonus and predictions, driver by driver. Results come from real timing data.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/notifications.webp",
+            "alt": "Paddly notification settings: push notifications active on this device, with switches for a reminder one day before and one hour before the lineup locks.",
+            "title": "Reminders before the lock",
+            "text": "Push reminders one day and one hour before the lineup closes, so nobody misses a race.",
+            "layout": "portrait"
+          }
+        ]
+      },
+      {
+        "id": "telemetria",
+        "name": "Telemetria",
+        "summary": "Android sim racing dashboard: reads F1 and Forza telemetry from the Xbox and speaks driving advice.",
+        "category": "Sim racing dashboard and voice coach",
+        "tech": "Kotlin · Android · UDP · JavaScript · Claude API",
+        "description": "Android app that receives F1 25, F1 26 and Forza Horizon 6 telemetry from an Xbox and says out loud, in Italian, where time is lost and how to get it back. A race engineer based on Claude answers spoken questions. I use it on my own rig: it showed me that I often lock the wheels under braking.",
+        "pageUrl": "/telemetria/",
+        "pdfUrl": "https://v4l3rio.github.io/telemetria/",
+        "icon": "/stories/telemetria-icon.svg",
+        "accent": "#22c55e",
+        "onAccent": "#04130a",
+        "ground": "#000000",
+        "slides": [
+          {
+            "image": "/telemetria/media/f1-landscape.webp",
+            "alt": "Landscape dashboard on a phone: speed 71 km/h, gear 3, live delta +0.763 in red, sector times, last and best lap, four tyres with temperature and wear, DRS, ERS and fuel.",
+            "title": "The whole lap at a glance",
+            "text": "Gear, speed, live delta against your best lap, sectors, tyres and fuel on one screen. These screens use demo data.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/f1-shift.webp",
+            "alt": "The same dashboard with all fifteen shift lights red and a red frame around the screen; gear 2 with a green arrow to the recommended gear 3.",
+            "title": "Shift lights and recommended gear",
+            "text": "Full-width shift lights, a red frame at the limiter and the gear the game recommends.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/forza-landscape.webp",
+            "alt": "The dashboard for Forza Horizon: 206 km/h, gear 5, revs 6868 with the optimal shift point 7200, partial shift lights and live delta +0.379.",
+            "title": "Forza Horizon too",
+            "text": "The same dashboard for Forza Horizon 6. There the app estimates the best shift point from the power curve.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/f1-summary.webp",
+            "alt": "Session summary screen: 8 laps, best 1:31.870, average 1:32.710, consistency 0.410 seconds, and the three corners where most time is lost with a fix for each.",
+            "title": "Where you lose time",
+            "text": "After the session: the three corners that cost you most, with the time lost and what to change, such as braking 12 metres later.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/engineer.webp",
+            "alt": "The dashboard with the AI engineer active: a microphone button with a blue ring and a radio bubble reading the driver's question about the car ahead and the engineer's answer.",
+            "title": "A race engineer you can talk to",
+            "text": "Start a question with “Claudio” and the engineer answers by voice. It needs your own Claude API key and a connection.",
+            "layout": "landscape"
+          }
+        ]
+      }
+    ]
+  },
   "archive": [
     {
       "name": "Sentiment Analysis",
@@ -284,7 +416,7 @@
     "profileHeading": "Professional profile",
     "experienceHeading": "Professional experience",
     "skillsHeading": "Technical skills",
-    "projectsHeading": "Selected projects",
+    "projectsHeading": "University projects",
     "credentialsHeading": "Certifications",
     "includeArchive": true,
     "includeInterests": true

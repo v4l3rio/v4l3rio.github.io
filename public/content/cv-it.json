@@ -163,8 +163,7 @@
       "id": "cloud",
       "label": "Google Cloud",
       "value": "Cloud Run, Pub/Sub, BigQuery, Firestore, Cloud Storage, Cloud Tasks, Cloud Scheduler, IAM, Secret Manager, Cloud Monitoring, Cloud Logging, Vertex AI.",
-      "wide": true,
-      "hideInPdf": true
+      "wide": true
     },
     {
       "id": "devops",
@@ -237,6 +236,139 @@
       "team": "Team di 4 · ho sviluppato il crawler"
     }
   ],
+  "sideProjects": {
+    "heading": "Progetti personali",
+    "intro": "Due app costruite nel mio tempo libero, entrambe attorno alla Formula 1 e al sim racing. Tocca il cerchio per sfogliare le schermate, oppure apri la pagina del progetto.",
+    "pdfHeading": "Progetti personali",
+    "labels": {
+      "openStory": "Apre la storia.",
+      "screens": "Schermate",
+      "storyLabel": "Storia di {name}",
+      "close": "Chiudi la storia",
+      "next": "Slide successiva",
+      "previous": "Slide precedente",
+      "nextProject": "Progetto successivo",
+      "previousProject": "Progetto precedente",
+      "pause": "Metti in pausa la storia",
+      "play": "Riprendi la storia",
+      "slideOf": "{name}, slide {current} di {total}",
+      "cta": "Vedi il progetto completo",
+      "liveCta": "Apri paddly.it",
+      "progress": "Avanzamento della storia"
+    },
+    "items": [
+      {
+        "id": "paddly",
+        "name": "Paddly",
+        "summary": "Fantasy di Formula 1 per campionati privati tra amici, con punti dai dati di cronometraggio reali.",
+        "category": "Fantasy di Formula 1",
+        "tech": "TypeScript · Next.js · Firebase · Cloud Run · Terraform",
+        "description": "Web app per leghe private tra amici, che ho progettato, sviluppato e pubblicato in autonomia. Legge i dati di cronometraggio di OpenF1, calcola i punti e i prezzi dei piloti e rifà i conti se una penalità cambia il risultato. È in beta da circa un anno: ci giocano 8 persone in 2 leghe.",
+        "pageUrl": "/it/paddly/",
+        "pdfUrl": "https://v4l3rio.github.io/it/paddly/",
+        "liveUrl": "https://paddly.it",
+        "icon": "/stories/paddly-icon.svg",
+        "accent": "#c9120c",
+        "onAccent": "#ffffff",
+        "ground": "#0d0d14",
+        "slides": [
+          {
+            "image": "/paddly/media/standings.webp",
+            "alt": "Pagina del campionato su Paddly: classifica di otto giocatori con Marco primo a 945 punti e l'utente secondo a 848, poi la scheda della prossima gara, il GP di Gran Bretagna a Silverstone, con il pulsante per rivedere le scelte.",
+            "title": "Il tuo campionato, gara dopo gara",
+            "text": "Un campionato privato per il tuo gruppo di amici: classifica, prossima gara e risultati di ogni gara.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/market.webp",
+            "alt": "Mercato della squadra su Paddly: elenco dei piloti con prezzo in crediti e variazione recente, quattro piloti selezionati, capitano segnato +20% e pulsante di conferma in basso.",
+            "title": "Cinque piloti, 400 crediti",
+            "text": "Forma una squadra di cinque piloti entro il budget e scegli un capitano che vale 1,2 volte. I prezzi cambiano dopo ogni weekend.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/predictions.webp",
+            "alt": "Schermata dei pronostici su Paddly con sette scelte: vincitore, secondo, terzo, giro veloce, ultimo classificato e scuderia migliore, con le regole dei punti in alto.",
+            "title": "Pronostica la gara",
+            "text": "Podio, giro veloce, ultimo classificato e scuderia migliore: +5 per ogni scelta giusta, -2 per una sbagliata, +8 per il podio completo.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/live-team.webp",
+            "alt": "Pagina del weekend su Paddly: conto alla rovescia di 2 giorni e 3 ore alle prime prove libere, programma del weekend dalle prove alla gara e squadra dell'utente con 91 crediti rimasti.",
+            "title": "Il weekend in diretta",
+            "text": "Il conto alla rovescia alla prossima sessione, il programma completo e la tua squadra. La formazione si chiude prima del weekend.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/score-breakdown.webp",
+            "alt": "Dettaglio punti di una gara su Paddly: +134 punti base dei piloti, +12 bonus capitano e -7 dai pronostici fanno +139, poi i punti di ogni pilota.",
+            "title": "Ogni punto spiegato",
+            "text": "Punti base, bonus capitano e pronostici, pilota per pilota. I risultati arrivano dai dati di cronometraggio reali.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/paddly/media/notifications.webp",
+            "alt": "Impostazioni delle notifiche su Paddly: avvisi push attivi su questo dispositivo, con gli interruttori per il promemoria un giorno prima e un'ora prima della chiusura della formazione.",
+            "title": "Promemoria prima della chiusura",
+            "text": "Avvisi push un giorno e un'ora prima della chiusura della formazione, così nessuno salta una gara.",
+            "layout": "portrait"
+          }
+        ]
+      },
+      {
+        "id": "telemetria",
+        "name": "Telemetria",
+        "summary": "Cruscotto sim racing per Android: legge la telemetria di F1 e Forza dalla Xbox e dà consigli a voce.",
+        "category": "Cruscotto e coach vocale per sim racing",
+        "tech": "Kotlin · Android · UDP · JavaScript · Claude API",
+        "description": "App Android che riceve dalla Xbox la telemetria di F1 25, F1 26 e Forza Horizon 6 e dice a voce dove si perde tempo e come recuperarlo. Le domande fatte a voce ricevono risposta da un ingegnere di pista basato su Claude. La uso sulla mia postazione: ho scoperto che blocco spesso le ruote in frenata.",
+        "pageUrl": "/it/telemetria/",
+        "pdfUrl": "https://v4l3rio.github.io/it/telemetria/",
+        "icon": "/stories/telemetria-icon.svg",
+        "accent": "#22c55e",
+        "onAccent": "#04130a",
+        "ground": "#000000",
+        "slides": [
+          {
+            "image": "/telemetria/media/f1-landscape.webp",
+            "alt": "Cruscotto orizzontale su telefono: velocità 71 km/h, marcia 3, delta live +0.763 in rosso, tempi dei settori, ultimo e miglior giro, quattro gomme con temperatura e usura, DRS, ERS e carburante.",
+            "title": "Tutto il giro a colpo d'occhio",
+            "text": "Marcia, velocità, delta live contro il tuo giro migliore, settori, gomme e carburante in una sola schermata. Questi schermi usano dati demo.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/f1-shift.webp",
+            "alt": "Lo stesso cruscotto con tutte e quindici le luci di cambiata rosse e una cornice rossa attorno allo schermo; marcia 2 con freccia verde verso la marcia consigliata 3.",
+            "title": "Luci di cambiata e marcia consigliata",
+            "text": "Luci di cambiata a tutta larghezza, cornice rossa al fuori giri e la marcia consigliata dal gioco.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/forza-landscape.webp",
+            "alt": "Il cruscotto per Forza Horizon: 206 km/h, marcia 5, 6868 giri con il punto di cambiata ottimale 7200, luci di cambiata parziali e delta live +0.379.",
+            "title": "Anche Forza Horizon",
+            "text": "Lo stesso cruscotto per Forza Horizon 6. Qui l'app stima il punto di cambiata migliore dalla curva di potenza.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/f1-summary.webp",
+            "alt": "Schermata di riepilogo sessione: 8 giri, migliore 1:31.870, media 1:32.710, costanza 0.410 secondi e le tre curve in cui si perde più tempo, ognuna con un consiglio.",
+            "title": "Dove perdi tempo",
+            "text": "A fine sessione: le tre curve che ti costano di più, con il tempo perso e cosa cambiare, per esempio frenare 12 metri dopo.",
+            "layout": "landscape"
+          },
+          {
+            "image": "/telemetria/media/engineer.webp",
+            "alt": "Il cruscotto con l'ingegnere AI attivo: pulsante microfono con anello azzurro e una nuvoletta radio con la domanda del pilota sull'auto davanti e la risposta dell'ingegnere.",
+            "title": "Un ingegnere di pista con cui parlare",
+            "text": "Inizia una domanda con «Claudio» e l'ingegnere risponde a voce. Servono una tua chiave API di Claude e la connessione.",
+            "layout": "landscape"
+          }
+        ]
+      }
+    ]
+  },
   "archive": [
     {
       "name": "Sentiment Analysis",
@@ -284,7 +416,7 @@
     "profileHeading": "Profilo professionale",
     "experienceHeading": "Esperienza professionale",
     "skillsHeading": "Competenze tecniche",
-    "projectsHeading": "Progetti selezionati",
+    "projectsHeading": "Progetti universitari",
     "credentialsHeading": "Certificazioni",
     "includeArchive": true,
     "includeInterests": true

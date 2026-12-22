@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paddly: fantasy F1 per leghe private</title>
+<meta name="description" content="Una web app di fantasy Formula 1 per gruppi di amici: cinque piloti con 400 crediti, pronostici prima del blocco, ogni sessione calcolata dai dati cronometrici reali.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paddly: fantasy F1 per leghe private">
+<meta property="og:description" content="Cinque piloti, 400 crediti, ogni sessione calcolata dai dati reali. Una beta privata costruita da una sola persona.">
+<meta property="og:image" content="../../paddly/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/paddly/media/paddly-icon-red.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/paddly/media/icon-512.png">
+<meta name="theme-color" content="#0d0d14">
+<link rel="alternate" hreflang="en" href="https://v4l3rio.github.io/paddly/">
+<link rel="alternate" hreflang="it" href="https://v4l3rio.github.io/it/paddly/">
+<link rel="alternate" hreflang="x-default" href="https://v4l3rio.github.io/paddly/">
+<link rel="preload" href="/paddly/fonts/archivo-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/paddly/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/paddly/page.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/paddly/page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#main"><img src="/paddly/media/paddly-logo-red.svg" alt="Paddly" width="120" height="40"></a>
+    <nav aria-label="Principale">
+      <a class="nav-cv" href="/it/">CV di Valerio</a>
+      <a class="nav-lang" href="/paddly/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="nav-go" href="https://paddly.it">Apri paddly.it</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1 id="hero-h" style="--ratio:7.0"><span class="line">Il fantasy</span> <span class="line">F1 della</span> <span class="line">tua lega</span></h1>
+      <p class="lead">Scegli cinque piloti con 400 crediti, fai i pronostici e sfida i tuoi amici. I punti si calcolano da soli, sessione dopo sessione.</p>
+      <div class="actions">
+        <a class="btn btn-white" href="https://paddly.it">Apri paddly.it</a>
+        <a class="btn btn-line" href="#week">Guarda come funziona</a>
+      </div>
+      <p class="beta">Beta privata: per ora le nuove registrazioni sono chiuse.</p>
+    </div>
+    <div class="hero-shot">
+      <span class="slab" aria-hidden="true"></span>
+      <div class="drift"><figure class="device enter"><img src="/paddly/media/standings.webp" width="780" height="1688" alt="Paddly su telefono: la classifica di una lega di 8 giocatori e la prossima gara" fetchpriority="high"></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="weekend" id="week" aria-labelledby="week-h">
+  <div class="wrap week-in">
+    <h2 id="week-h" class="display">Il weekend in quattro passi</h2>
+    <ol class="steps"><li class=on><button type="button" data-step="0" aria-label="1. Costruisci la squadra" aria-controls="screens" aria-current=step><span class="n">1</span><span class="t">Costruisci la squadra</span></button><p data-t="Costruisci la squadra">Scegli cinque piloti nel budget e il capitano. La formazione si blocca prima del weekend.</p></li><li><button type="button" data-step="1" aria-label="2. Fai 7 pronostici" aria-controls="screens"><span class="n">2</span><span class="t">Fai 7 pronostici</span></button><p data-t="Fai 7 pronostici">Podio, giro veloce, ultimo classificato, scuderia con più punti e pit stop più veloce.</p></li><li><button type="button" data-step="2" aria-label="3. Ogni sessione fa punti" aria-controls="screens"><span class="n">3</span><span class="t">Ogni sessione fa punti</span></button><p data-t="Ogni sessione fa punti">Libere, qualifiche, sprint e gara contano, ognuna con il suo peso. Qui vedi da dove viene ogni punto.</p></li><li><button type="button" data-step="3" aria-label="4. Segui la classifica" aria-controls="screens"><span class="n">4</span><span class="t">Segui la classifica</span></button><p data-t="Segui la classifica">La classifica si aggiorna dopo ogni sessione. I promemoria arrivano 1 giorno e 1 ora prima del blocco.</p></li></ol>
+    <div class="device stage">
+      <div class="screens" id="screens" tabindex="0" role="group" aria-label="Schermate di Paddly, una per passo"><figure class=on><img src="/paddly/media/step-team.webp" width="780" height="1688" alt="Mercato piloti di Paddly: quattro piloti scelti, prezzi e pulsante capitano"></figure><figure><img src="/paddly/media/step-predictions.webp" width="780" height="1688" alt="I sette pronostici inviati: podio, giro veloce, ultimo classificato e scuderie"></figure><figure><img src="/paddly/media/step-points.webp" width="780" height="1688" alt="Dettaglio punti del weekend: piloti, bonus capitano e pronostici, totale +139"></figure><figure><img src="/paddly/media/step-table.webp" width="780" height="1688" alt="Classifica della lega con otto scuderie e i punti della stagione"></figure><span class="shutter" aria-hidden="true"></span></div>
+    </div>
+    <p class="app-note">Schermate vere dell’app, con una lega di prova.</p>
+  </div>
+</section>
+
+<section class="league" aria-labelledby="lg-h">
+  <div class="wrap">
+    <h2 id="lg-h" class="display">Una lega tra amici</h2>
+    <ul class="trio"><li><h3>Si entra con un codice</h3><p>Chi crea la lega manda un codice invito. Lo incolli e sei dentro.</p><figure class="device"><img src="/paddly/media/invite.webp" width="780" height="1688" alt="Gestione della lega su Paddly: il codice invito da copiare e l’elenco degli 8 membri" loading="lazy"></figure></li><li><h3>La classifica del weekend</h3><p>Quanto ha fatto ognuno, gara per gara. Tocchi un nome e vedi come si forma il punteggio.</p><figure class="device"><img src="/paddly/media/race-results.webp" width="780" height="1688" alt="Classifica del weekend con i punti di otto giocatori" loading="lazy"></figure></li><li><h3>I promemoria</h3><p>Un avviso il giorno prima se manca qualcosa, e l’ultimo un’ora prima del blocco.</p><figure class="device"><img src="/paddly/media/notifications.webp" width="780" height="1688" alt="Impostazioni notifiche di Paddly con i promemoria attivi" loading="lazy"></figure></li></ul>
+  </div>
+</section>
+
+<section class="points" aria-labelledby="pts-h">
+  <div class="wrap">
+    <div class="points-head">
+      <h2 id="pts-h" class="display">I punti, dal primo al decimo</h2>
+      <p>Dall’undicesimo posto in poi si resta a zero.</p>
+    </div>
+    <ol class="cols"><li class="col p1" style="--v:1.0;--i:0"><span class="sr-only">Posizione 1: 25 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>25</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P1</span></li><li class="col p2" style="--v:0.72;--i:1"><span class="sr-only">Posizione 2: 18 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>18</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P2</span></li><li class="col p3" style="--v:0.6;--i:2"><span class="sr-only">Posizione 3: 15 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>15</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P3</span></li><li class="col p4" style="--v:0.48;--i:3"><span class="sr-only">Posizione 4: 12 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>12</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P4</span></li><li class="col p5" style="--v:0.4;--i:4"><span class="sr-only">Posizione 5: 10 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>10</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P5</span></li><li class="col p6" style="--v:0.32;--i:5"><span class="sr-only">Posizione 6: 8 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>8</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P6</span></li><li class="col p7" style="--v:0.24;--i:6"><span class="sr-only">Posizione 7: 6 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>6</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P7</span></li><li class="col p8" style="--v:0.16;--i:7"><span class="sr-only">Posizione 8: 4 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>4</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P8</span></li><li class="col p9" style="--v:0.08;--i:8"><span class="sr-only">Posizione 9: 2 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>2</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P9</span></li><li class="col p10" style="--v:0.04;--i:9"><span class="sr-only">Posizione 10: 1 punti</span><span class="well" aria-hidden="true"><span class="rise"><b>1</b><span class="bar"></span></span></span><span class="pos" aria-hidden="true">P10</span></li></ol>
+    <div class="band">
+      <div class="side">
+        <h3>Quanto pesa ogni sessione</h3>
+        <dl><div><dt>Gara</dt><dd>×1</dd></div><div><dt>Qualifiche</dt><dd>×1/2</dd></div><div><dt>Sprint</dt><dd>×1/3</dd></div><div><dt>Ogni prova libera</dt><dd>×1/5</dd></div></dl>
+        <p class="small">I punti decimali si arrotondano per eccesso.</p>
+      </div>
+      <div class="side">
+        <h3>Bonus e penalità</h3>
+        <dl><div class=gold><dt>Capitano</dt><dd>×1,2</dd></div><div class=up><dt>Giro veloce</dt><dd>+3</dd></div><div class=down><dt>Ritiro</dt><dd>−10</dd></div><div class=down><dt>Squalifica</dt><dd>−15</dd></div></dl>
+      </div>
+      <div class="side">
+        <h3>Pronostici</h3>
+        <dl><div class=up><dt>Ogni scelta giusta</dt><dd>+5</dd></div><div class=up><dt>Podio tutto giusto</dt><dd>+8</dd></div><div class=down><dt>Ogni scelta sbagliata</dt><dd>−2</dd></div></dl>
+        <p class="small">Sette scelte, solo sulla gara.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="price-head">
+      <h2 id="price-h" class="display">Il prezzo insegue il rendimento</h2>
+      <p>Se un pilota va forte, il suo prezzo sale. Se va male, scende. Si muove al massimo di 5 crediti a weekend, così una gara sola non stravolge tutto.</p>
+    </div>
+    <figure class="chart">
+      <figcaption>Esempio: un pilota in dodici weekend</figcaption>
+      <div class="plot" role="img" aria-label="Per 8 weekend buoni il valore del pilota è 100 e il suo prezzo sale da 60 a 94. Poi, in 4 weekend senza punti, il valore cala fino a 68 e il prezzo scende a 80."><div class="inner"><span class="bad" style="left:65.83%"></span><span class="gy" style="top:90.00%"><em>60</em></span><span class="gy" style="top:70.00%"><em>70</em></span><span class="gy" style="top:50.00%"><em>80</em></span><span class="gy" style="top:30.00%"><em>90</em></span><span class="gy" style="top:10.00%"><em>100</em></span><div class="run"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="target" points="2.50,10.00 10.42,10.00 18.33,10.00 26.25,10.00 34.17,10.00 42.08,10.00 50.00,10.00 57.92,10.00 65.83,10.00 73.75,37.33 81.67,55.60 89.58,68.91 97.50,74.00"/></svg><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="price" points="2.50,90.00 10.42,80.00 18.33,70.00 26.25,60.00 34.17,50.00 42.08,40.00 50.00,32.00 57.92,26.00 65.83,22.00 73.75,26.00 81.67,34.00 89.58,42.00 97.50,50.00"/></svg><span class="dot" style="left:2.50%;top:90.00%"></span><span class="dot" style="left:10.42%;top:80.00%"></span><span class="dot" style="left:18.33%;top:70.00%"></span><span class="dot" style="left:26.25%;top:60.00%"></span><span class="dot" style="left:34.17%;top:50.00%"></span><span class="dot" style="left:42.08%;top:40.00%"></span><span class="dot" style="left:50.00%;top:32.00%"></span><span class="dot" style="left:57.92%;top:26.00%"></span><span class="dot peak" style="left:65.83%;top:22.00%"><b>94</b></span><span class="dot" style="left:73.75%;top:26.00%"></span><span class="dot" style="left:81.67%;top:34.00%"></span><span class="dot" style="left:89.58%;top:42.00%"></span><span class="dot now" style="left:97.50%;top:50.00%"><b>80</b></span></div><span class="key k-worth" style="left:2.50%;top:10.00%">Valore</span><span class="key k-price" style="left:28.62%;top:60.00%">Prezzo</span><span class="key k-end" style="left:97.50%;top:74.00%">68</span></div><div class="phases" aria-hidden="true" style="--turn:65.83%"><span>8 weekend buoni</span><span>4 weekend senza punti</span></div></div>
+    </figure>
+    <div class="readout"><p>Per 8 weekend va forte: il suo valore è 100 e il prezzo sale fino a 94. Poi smette di fare punti. Il valore cala un po’ alla volta, perché conta tutta la stagione, e il prezzo lo segue fino a 80.</p><p class="rule">A ogni gara il prezzo copre un quarto della distanza dal valore del pilota. Il valore dipende per il 70% dalla media della stagione e per il 30% dalle ultime 3 gare.</p></div>
+  </div>
+</section>
+
+<section class="results" aria-labelledby="res-h">
+  <div class="wrap">
+    <h2 id="res-h" class="display">Nessuno inserisce i risultati a mano</h2>
+    <p class="res-lead">Paddly legge i dati cronometrici di OpenF1 e calcola i punti da solo. Poi li ricontrolla, perché la classifica di una gara può cambiare anche dopo la bandiera a scacchi.</p>
+  </div>
+  <div class="wrap">
+    <ol class="checks">
+      <li><h3>Fine sessione</h3><p>Paddly cerca i risultati ogni mezz’ora. Appena ci sono, calcola i punti di tutti.</p></li>
+      <li><h3>Prime 24 ore</h3><p>Ricontrolla i risultati ogni mezz’ora: è qui che di solito arrivano le penalità.</p></li>
+      <li><h3>Altri 14 giorni</h3><p>Ricontrolla ogni 6 ore, per le correzioni più tardive.</p></li>
+    </ol>
+    <div class="fix">
+      <div><h3>Cosa succede se cambia un risultato</h3><p>Un pilota arriva terzo, poi una penalità lo porta al quinto posto. Paddly se ne accorge e rifà i conti: punti, pronostici, classifica e prezzi.</p></div>
+      <div class="swap" role="img" aria-label="Da 15 punti per il terzo posto a 10 punti per il quinto">
+        <span class="was"><em>3º posto</em><b>15</b><i>punti</i></span>
+        <span class="new"><em>5º posto</em><b>10</b><i>punti</i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="maker" aria-labelledby="who-h">
+  <div class="wrap">
+    <h2 id="who-h">L’ho fatto io</h2>
+    <blockquote><p>«Seguo la Formula 1 e volevo un gioco per il mio gruppo di amici in cui nessuno contasse i punti a mano dopo una gara.»</p></blockquote>
+    <p class="today">Sono Valerio: l’ho progettato, costruito e lo gestisco ancora io. È in beta da circa un anno e oggi ci giocano 8 persone in 2 leghe.</p>
+    <h3>Con cosa è costruito</h3>
+    <ul class="stack"><li><img src="/paddly/icons/nextjs.svg" alt="" width="44" height="44" loading="lazy"><b>Next.js</b><span>L’app, le sue API e la versione installabile</span></li><li><img src="/paddly/icons/typescript.svg" alt="" width="44" height="44" loading="lazy"><b>TypeScript</b><span>Il motore dei punteggi e quello dei prezzi</span></li><li><img src="/paddly/icons/firebase.svg" alt="" width="44" height="44" loading="lazy"><b>Firebase</b><span>Database, accesso e hosting su paddly.it</span></li><li><img src="/paddly/icons/google-cloud-run.svg" alt="" width="44" height="44" loading="lazy"><b>Google Cloud Run</b><span>Dove gira l’app, in Europa</span></li><li><img src="/paddly/icons/github-actions.svg" alt="" width="44" height="44" loading="lazy"><b>GitHub Actions</b><span>Controlli a ogni push, poi pubblicazione</span></li></ul>
+    <p class="free">Sta tutto nel piano gratuito di Google Cloud.</p>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h" class="display">Ci vediamo in griglia</h2>
+    <p>Beta privata: per ora le nuove registrazioni sono chiuse.</p>
+    <div class="actions">
+      <a class="btn btn-white" href="https://paddly.it">Apri paddly.it</a>
+      <a class="btn btn-line" href="/it/">Leggi il CV di Valerio</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#main" aria-label="Paddly, torna in cima"><img src="/paddly/media/paddly-logo-red.svg" alt="Paddly" width="150" height="50"></a>
+      <p>Una lega di fantasy Formula 1 tra amici.</p>
+    </div>
+    <ul>
+      <li><a href="/it/">CV di Valerio</a></li>
+      <li><a href="mailto:diziovalerio@gmail.com">Scrivi a Valerio</a></li>
+      <li><a href="https://github.com/v4l3rio">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/valerio-di-zio-a343b8217">LinkedIn</a></li>
+      <li><a href="/paddly/" hreflang="en" lang="en">English</a></li>
+    </ul>
+    <p class="legal">© 2026 Valerio Di Zio<br>Paddly è un progetto da appassionato, non affiliato alla Formula 1. I nomi dei prodotti sono marchi dei rispettivi proprietari.</p>
+  </div>
+</footer>
+</body>
+</html>

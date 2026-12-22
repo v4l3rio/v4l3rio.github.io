@@ -34,3 +34,9 @@ test-results/
 playwright-report/
 
 .pdf-build/
+
+# Project pages: taste-skill working files and scratch notes (never deployed)
+.work/
+.taste-skill/
+public/**/.taste-skill/
+public/**/shots/

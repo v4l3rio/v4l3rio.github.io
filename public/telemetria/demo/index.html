@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Telemetria</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css" id="css-classic" disabled>
+<link rel="stylesheet" href="style-v2.css" id="css-v2" disabled>
+<script>
+(function () {
+  var on = true;
+  try { on = localStorage.getItem('telemetria.newui') !== '0'; } catch (e) {}
+  // imposta esplicitamente entrambi: le WebView vecchie ignorano l'attributo disabled nel markup
+  document.getElementById('css-v2').disabled = !on;
+  document.getElementById('css-classic').disabled = on;
+  document.documentElement.classList.toggle('v2', on);
+})();
+</script>
+</head>
+<body>
+<div id="dash" data-conn="connecting">
+
+  <div class="pedal" id="pedal-thr" role="img" aria-label="Acceleratore"><i id="thr"></i></div>
+
+  <header id="top">
+    <div id="badge" aria-live="off"><b id="game"></b><span id="rate"></span></div>
+    <div id="leds" aria-hidden="true"></div>
+    <div id="hbtns">
+      <button type="button" id="b-mic" class="hbtn" aria-pressed="false" aria-label="Microfono spento" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" id="b-spk" class="hbtn" aria-pressed="true" aria-label="Voce accesa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" id="cog" aria-label="Impostazioni" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="mL" class="mod">
+      <span class="lbl">Velocità</span>
+      <div class="speed"><span id="speed" class="num">--</span><span class="unit">KM/H</span></div>
+      <div id="c-tyres" hidden>
+        <span class="lbl" id="ty-label">Gomme °C</span>
+        <div id="tyres" class="tyres"><i class="ty"><span></span><em></em><u></u><s></s></i><i class="ty"><span></span><em></em><u></u><s></s></i><i class="ty"><span></span><em></em><u></u><s></s></i><i class="ty"><span></span><em></em><u></u><s></s></i></div>
+      </div>
+
+      <div class="rpmrow"><span class="lbl">Giri</span><span id="v-shift" hidden></span><span id="rpm" class="num">--</span></div>
+    </section>
+
+    <section id="mC" class="mod">
+      <div id="chips">
+        <span class="chip warn" id="ch-lim" hidden></span>
+        <span class="chip alert" id="ch-pen" hidden></span>
+        <span class="chip rain" id="ch-rain" hidden></span>
+        <span class="chip warn" id="ch-wing" hidden></span>
+      </div>
+      <div id="gearbox">
+        <span class="lbl">Marcia</span>
+        <span id="gear" class="num">N</span>
+        <span id="corner" hidden></span>
+      </div>
+      <div id="sug" class="" aria-live="off" style="visibility:hidden">
+        <span class="lbl">Consigliata</span>
+        <div class="sug-main">
+          <svg id="sug-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 11h-6v7H9v-7H3z"/></svg>
+          <span id="sug-gear" class="num">-</span>
+        </div>
+        <span id="sug-src" class="lbl"></span>
+      </div>
+    </section>
+
+    <section id="mR" class="mod">
+      <span class="lbl">Giro attuale</span>
+      <span id="v-cur" class="num cur">--:--.---</span>
+      <div id="dl" hidden>
+        <div class="dl-top"><span class="lbl">Delta</span><span id="v-ld" class="num">+0.000</span></div>
+        <span id="ld-note" class="sub" hidden>delta dopo un giro valido completo</span>
+        <div class="dbar" aria-hidden="true"><i id="d-neg"></i><i id="d-pos"></i><b></b></div>
+        <div id="secs" aria-hidden="true"><span class="sec">S1</span><span class="sec">S2</span><span class="sec">S3</span></div>
+      </div>
+      <div class="lts">
+        <div><span class="lbl">Ultimo</span><span id="v-last" class="num">--:--.---</span></div>
+        <div><span class="lbl">Migliore</span><span id="v-best" class="num best">--:--.---</span></div>
+      </div>
+      <div class="lt" id="old-delta"><span class="lbl">Delta</span><span id="v-delta" class="num">--</span></div>
+      <div class="lp"><span class="lbl">Giro</span><span id="v-lap" class="num">--</span><span class="lbl">Pos</span><span id="v-pos" class="num">--</span></div>
+    </section>
+  </main>
+
+  <section id="tips" aria-live="polite">
+    <div class="tip" hidden>
+      <span class="tag">Errore</span><span class="t-err"></span>
+      <svg class="t-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11V4l7 8-7 8v-6H3z"/></svg>
+      <span class="tag">Soluzione</span><b class="t-fix"></b>
+      <span class="t-meta"></span>
+    </div>
+    <div class="tip" hidden>
+      <span class="tag">Errore</span><span class="t-err"></span>
+      <svg class="t-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11V4l7 8-7 8v-6H3z"/></svg>
+      <span class="tag">Soluzione</span><b class="t-fix"></b>
+      <span class="t-meta"></span>
+    </div>
+  </section>
+
+  <footer id="strip">
+    <div class="cell" id="c-drs" hidden><span class="lbl" id="drs-label">DRS</span><span id="v-drs" class="val num">--</span><span id="v-ot" class="sub" hidden></span></div>
+    <div class="cell" id="c-ers" hidden>
+      <span class="lbl" id="ers-label">ERS</span>
+      <div class="ers-row">
+        <span class="val num"><span id="v-ers">--</span><small>%</small></span>
+        <span class="ers-bar" aria-hidden="true"><i id="m-ers"></i></span>
+      </div>
+    </div>
+    <div class="cell" id="c-gap" hidden>
+      <span class="gap"><i class="ga">&#9650;</i><span id="v-gap-a" class="num">--</span></span>
+      <span class="gap"><i class="ga">&#9660;</i><span id="v-gap-b" class="num">--</span></span>
+    </div>
+    <div class="cell" id="c-fuel" hidden><span class="lbl" id="fuel-label">Carburante</span><span class="val num"><span id="v-fuel">--</span><small id="fuel-unit"></small></span></div>
+  </footer>
+
+  <div class="pedal" id="pedal-brk" role="img" aria-label="Freno"><i id="brk"></i></div>
+
+  <div id="radio" hidden role="status">
+    <p id="r-heard" hidden><b>Tu:</b> <span></span></p>
+    <p id="r-ans" hidden><b>Ingegnere:</b> <span></span></p>
+  </div>
+
+  <div id="flag" hidden role="status"><span></span></div>
+
+  <div id="shiftframe" aria-hidden="true"></div>
+
+  <div id="wait">
+    <h1 id="w-title">In attesa del gioco</h1>
+    <p id="w-sub"></p>
+    <dl id="w-setup">
+      <div><dt>F1 25/26</dt><dd><span class="ar">&rarr;</span> Telemetria UDP: IP <b class="ip">&mdash;</b>, porta <b>20777</b></dd></div>
+      <div><dt>Forza Horizon 6</dt><dd><span class="ar">&rarr;</span> Data Out: IP <b class="ip">&mdash;</b>, porta <b>5300</b></dd></div>
+    </dl>
+  </div>
+
+  <div id="menu" hidden>
+    <div id="menu-box" role="dialog" aria-modal="true" aria-label="Impostazioni">
+      <h2>Impostazioni</h2>
+      <div id="seg" role="radiogroup" aria-label="Modalità">
+        <button type="button" role="radio" aria-checked="true" data-mode="training"><span>Allenamento</span></button>
+        <button type="button" role="radio" aria-checked="false" data-mode="race"><span>Gara</span></button>
+      </div>
+      <button type="button" id="b-voice" role="switch" aria-checked="true"><span>Voce consigli</span><b id="b-voice-st">ON</b></button>
+      <button type="button" id="b-newui" role="switch" aria-checked="true"><span>Nuova grafica</span><b id="b-newui-st">ON</b></button>
+      <button type="button" id="b-test"><span>Prova voce</span></button>
+      <button type="button" id="b-summary"><span>Riepilogo sessione</span></button>
+      <button type="button" id="b-reset"><span>Azzera sessione</span></button>
+      <div id="eng-menu" hidden>
+        <h3>Ingegnere di pista Claudio (Claude)</h3>
+        <button type="button" id="b-key"><span>Chiave API Claude</span><b id="b-key-st">non impostata</b></button>
+        <div id="key-edit" hidden>
+          <button type="button" id="b-key-scan" hidden><span>Inquadra il QR dal Mac</span></button>
+          <p id="key-msg" role="status" hidden></p>
+          <input type="password" id="i-key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Chiave API Claude" placeholder="sk-ant-...">
+          <div class="eng-row">
+            <button type="button" id="b-key-save"><span>Salva</span></button>
+            <button type="button" id="b-key-del"><span>Rimuovi</span></button>
+            <button type="button" id="b-key-cancel" class="ghost"><span>Annulla</span></button>
+          </div>
+        </div>
+        <button type="button" id="b-ai" role="switch" aria-checked="false"><span>Ingegnere AI (solo Claude)</span><b id="b-ai-st">OFF</b></button>
+        <div id="seg-model" role="radiogroup" aria-label="Modello Claude">
+          <button type="button" role="radio" aria-checked="true" data-model="claude-haiku-5-5"><span>Haiku</span></button>
+          <button type="button" role="radio" aria-checked="false" data-model="claude-sonnet-5-5"><span>Sonnet</span></button>
+          <button type="button" role="radio" aria-checked="false" data-model="claude-opus-5-5"><span>Opus</span></button>
+        </div>
+        <button type="button" id="b-eng-test"><span>Prova ingegnere</span></button>
+        <div class="eng-row">
+          <input type="text" id="i-ask" maxlength="300" autocomplete="off" aria-label="Scrivi all'ingegnere" placeholder="Scrivi all'ingegnere...">
+          <button type="button" id="b-ask"><span>Invia</span></button>
+        </div>
+        <p id="eng-wake"><span class="lbl">A voce</span> inizia con «Claudio», es. «Claudio, quanto dista quello davanti?»</p>
+        <p id="eng-prefs"><span class="lbl">Preferenze</span> <span id="eng-prefs-txt">--</span></p>
+        <button type="button" id="b-eng-reset"><span>Dimentica preferenze</span></button>
+      </div>
+      <button type="button" id="b-android" hidden><span>Impostazioni Android</span></button>
+      <button type="button" id="b-exit" hidden><span>Esci dalla modalità cruscotto</span></button>
+      <button type="button" id="b-close" class="ghost"><span>Chiudi</span></button>
+    </div>
+  </div>
+
+  <div id="summary" hidden>
+    <div id="sum-box" role="dialog" aria-modal="true" aria-label="Riepilogo sessione">
+      <header>
+        <h2 id="sum-title">Riepilogo sessione</h2>
+        <button type="button" id="sum-close">Chiudi</button>
+      </header>
+      <div id="sum-body">
+        <div id="sum-stats">
+          <div><span class="lbl">Giri</span><span class="num" id="s-laps">--</span><small id="s-valid"></small></div>
+          <div><span class="lbl">Migliore</span><span class="num best" id="s-best">--</span></div>
+          <div><span class="lbl">Media</span><span class="num" id="s-avg">--</span></div>
+          <div><span class="lbl">Costanza</span><span class="num" id="s-cons">--</span><small>secondi</small></div>
+        </div>
+        <div id="sum-side">
+          <h3 class="lbl">Dove perdi tempo</h3>
+          <ol id="sum-corners"></ol>
+          <div id="sum-notes-wrap"><h3 class="lbl">Note</h3><ul id="sum-notes"></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

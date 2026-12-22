@@ -50,6 +50,11 @@ for (const language of ["en", "it"] as const) {
           const lastRow = root.querySelector("li:last-child")!.getBoundingClientRect();
           return panel.bottom - lastRow.bottom;
         })).toBeGreaterThanOrEqual(19);
+        // The panel grows into place: measure it only once it has reached its full size.
+        await expect.poll(() => archive.locator('[data-slot="accordion-content"]').evaluate(content => {
+          const { transform } = getComputedStyle(content);
+          return transform === "none" || new DOMMatrix(transform).isIdentity;
+        })).toBe(true);
         const archiveLayout = await archive.evaluate(root => {
           const panel = root.querySelector('[data-slot="accordion-item"]')!.getBoundingClientRect();
           const content = root.querySelector('[data-slot="accordion-content-inner"]')!;
