@@ -26,6 +26,10 @@
   .story-ring:hover { color: var(--v-text); }
   .story-ring:hover .story-ring-disc { transform: translateY(-2px); }
 }
+/* Three projects sit on one line when there is room for it. */
+@media (min-width: 1280px) {
+  .story-list:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+}
 @media (max-width: 760px) {
   .story-list { grid-template-columns: minmax(0, 1fr); }
   .story-item { gap: 18px; }

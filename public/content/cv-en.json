@@ -238,7 +238,7 @@
   ],
   "sideProjects": {
     "heading": "Side projects",
-    "intro": "Two apps I built in my own time, both around Formula 1 and sim racing. Tap the circle to flip through the screens, or open the project page.",
+    "intro": "Three apps I built in my own time: two around Formula 1 and sim racing, one for running with friends. Tap the circle to flip through the screens, or open the project page.",
     "pdfHeading": "Personal projects",
     "labels": {
       "openStory": "Opens the story.",
@@ -364,6 +364,57 @@
             "title": "A race engineer you can talk to",
             "text": "Start a question with “Claudio” and the engineer answers by voice. It needs your own Claude API key and a connection.",
             "layout": "landscape"
+          }
+        ]
+      },
+      {
+        "id": "fantarun",
+        "name": "FantaRun",
+        "summary": "A year-long running contest between friends: weekly minutes count, speed does not.",
+        "category": "Running contest between friends",
+        "tech": "Python · FastAPI · JavaScript · Firestore · Cloud Run · Terraform",
+        "description": "Web app for a year-long running contest between friends. It imports workouts from Apple Health and Google Health, rejects invalid ones and works out points, streaks and standings, with 216 tests.",
+        "pageUrl": "/fantarun/",
+        "pdfUrl": "https://v4l3rio.github.io/fantarun/",
+        "icon": "/stories/fantarun-icon.svg",
+        "accent": "#0b4dff",
+        "onAccent": "#ffffff",
+        "ground": "#061a5c",
+        "slides": [
+          {
+            "image": "/fantarun/media/week.webp",
+            "alt": "The week screen in FantaRun, in Italian: 78 minutes run, 130.2 points, a bar from 45 to 180 minutes, 29 weeks in a row and this week’s contest.",
+            "title": "Minutes count, speed does not",
+            "text": "You need 45 minutes a week to score, and at most 180 count. The people and runs on these screens are invented.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/board.webp",
+            "alt": "Year standings in FantaRun: Marco 4,575.9 points, Valerio 3,654.7, Giulia 2,516.6 and Luca 1,894.7, with each player’s weeks in a row and the monthly trophies.",
+            "title": "Never skipping is what counts",
+            "text": "Each good week in a row makes your minutes worth more. Skip one and you start again from the bottom.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/month.webp",
+            "alt": "December standings in FantaRun: Valerio first with 383.5 points, 36.9 ahead of Marco, then Giulia and Luca.",
+            "title": "A trophy every month",
+            "text": "The monthly standings start from zero for everyone, so whoever is behind on the year is still in it.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/confirm.webp",
+            "alt": "Importing into FantaRun: two valid runs worth 75 minutes and three rejected ones, too short, entered by hand or too fast.",
+            "title": "Runs come from your phone",
+            "text": "FantaRun reads workouts from iPhone or Android and says why it rejects any of them.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/contest.webp",
+            "alt": "One of Giulia’s runs in FantaRun with its route on the map and Marco’s challenge, asking whether it was a walk.",
+            "title": "Your friends are the referees",
+            "text": "You can challenge a suspicious run within 48 hours. While the challenge stands, it does not count.",
+            "layout": "portrait"
           }
         ]
       }

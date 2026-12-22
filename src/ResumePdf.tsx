@@ -34,7 +34,7 @@ const side = 42;
 const bandHeight = 100;
 
 const s = StyleSheet.create({
-  page: { paddingTop: 44, paddingBottom: 42, paddingHorizontal: side, fontFamily: "CV", fontSize: 10, lineHeight: "14.3pt", color: ink },
+  page: { paddingTop: 44, paddingBottom: 32, paddingHorizontal: side, fontFamily: "CV", fontSize: 10, lineHeight: "14.3pt", color: ink },
   band: { height: bandHeight, marginTop: -44, marginHorizontal: -side, marginBottom: 12 },
   bandArt: { position: "absolute", left: 0, top: 0 },
   bandText: { paddingLeft: side, paddingTop: 19 },
@@ -59,11 +59,11 @@ const s = StyleSheet.create({
   tech: { flexDirection: "row", flexWrap: "wrap", gap: 4, flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   techRight: { justifyContent: "flex-end" },
   techMark: { fontSize: 8.9, lineHeight: "11pt", color: petrol, backgroundColor: mist, borderRadius: 2.5, paddingHorizontal: 5, paddingTop: 1.3, paddingBottom: 1.7 },
-  entry: { marginBottom: 12 },
+  entry: { marginBottom: 11 },
   bullet: { flexDirection: "row", marginBottom: 3 },
   marker: { width: 4.2, height: 4.2, backgroundColor: orange, marginTop: 5.4, marginRight: 8 },
   bulletText: { flex: 1 },
-  skillRow: { flexDirection: "row", marginBottom: 5 },
+  skillRow: { flexDirection: "row", marginBottom: 4.4 },
   skillLabel: { width: 138, fontWeight: 700, paddingRight: 10 },
   skillValue: { flex: 1 },
   credentialTitle: { fontSize: 10.5, fontWeight: 700, lineHeight: "16pt", flex: 1, paddingRight: 3 },

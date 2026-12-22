@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FantaRun">
+  <rect width="512" height="512" fill="#0B4DFF"/>
+  <polygon points="208,128 288,128 408,256 288,384 208,384 328,256" fill="#FFFFFF"/>
+  <polygon points="104,176 160,176 235,256 160,336 104,336 179,256" fill="#FFFFFF" fill-opacity=".55"/>
+</svg>

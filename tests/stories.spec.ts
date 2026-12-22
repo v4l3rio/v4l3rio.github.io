@@ -182,9 +182,11 @@ for (const language of ["en", "it"] as const) {
       await page.waitForTimeout(500);
       const places = () => page.evaluate(() => [".story-card", ".story-nav.is-prev", ".story-nav.is-next"].map(selector => Math.round(document.querySelector(selector)!.getBoundingClientRect().x)));
       const before = await places();
-      await page.getByRole("button", { name: labels.nextProject }).click();
-      await expect(page.locator(".story-viewer [aria-live]")).toContainText(items[1].name);
-      expect(await places()).toEqual(before);
+      for (const item of items.slice(1)) {
+        await page.getByRole("button", { name: labels.nextProject }).click();
+        await expect(page.locator(".story-viewer [aria-live]")).toContainText(item.name);
+        expect(await places()).toEqual(before);
+      }
       // At the last project the next arrow is off: a click does nothing.
       await expect(page.getByRole("button", { name: labels.nextProject })).toHaveAttribute("aria-disabled", "true");
       await page.getByRole("button", { name: labels.nextProject }).click({ force: true });

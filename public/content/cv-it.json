@@ -238,7 +238,7 @@
   ],
   "sideProjects": {
     "heading": "Progetti personali",
-    "intro": "Due app costruite nel mio tempo libero, entrambe attorno alla Formula 1 e al sim racing. Tocca il cerchio per sfogliare le schermate, oppure apri la pagina del progetto.",
+    "intro": "Tre app costruite nel mio tempo libero: due attorno alla Formula 1 e al sim racing, una per correre con gli amici. Tocca il cerchio per sfogliare le schermate, oppure apri la pagina del progetto.",
     "pdfHeading": "Progetti personali",
     "labels": {
       "openStory": "Apre la storia.",
@@ -364,6 +364,57 @@
             "title": "Un ingegnere di pista con cui parlare",
             "text": "Inizia una domanda con «Claudio» e l'ingegnere risponde a voce. Servono una tua chiave API di Claude e la connessione.",
             "layout": "landscape"
+          }
+        ]
+      },
+      {
+        "id": "fantarun",
+        "name": "FantaRun",
+        "summary": "Gara di corsa tra amici lunga un anno: contano i minuti di ogni settimana, non la velocità.",
+        "category": "Gara di corsa tra amici",
+        "tech": "Python · FastAPI · JavaScript · Firestore · Cloud Run · Terraform",
+        "description": "Web app per una gara di corsa tra amici lunga un anno. Importa gli allenamenti da Salute di Apple e Google Health, scarta quelli non validi e calcola punti, serie e classifiche. La coprono 216 test.",
+        "pageUrl": "/it/fantarun/",
+        "pdfUrl": "https://v4l3rio.github.io/it/fantarun/",
+        "icon": "/stories/fantarun-icon.svg",
+        "accent": "#0b4dff",
+        "onAccent": "#ffffff",
+        "ground": "#061a5c",
+        "slides": [
+          {
+            "image": "/fantarun/media/week.webp",
+            "alt": "Schermata della settimana su FantaRun: 78 minuti corsi, 130,2 punti, barra da 45 a 180 minuti, 29 settimane di fila e la sfida della settimana.",
+            "title": "Contano i minuti, non la velocità",
+            "text": "Servono 45 minuti a settimana per fare punti, e ne contano al massimo 180. Persone e corse di queste schermate sono inventate.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/board.webp",
+            "alt": "Classifica dell’anno su FantaRun: Marco 4.575,9 punti, Valerio 3.654,7, Giulia 2.516,6 e Luca 1.894,7, con le settimane di fila di ognuno e i trofei mensili.",
+            "title": "Conta non saltare mai",
+            "text": "Ogni settimana riuscita di fila fa valere di più i minuti. Se ne salti una, si riparte da capo.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/month.webp",
+            "alt": "Classifica di dicembre su FantaRun: Valerio primo con 383,5 punti, 36,9 più di Marco, poi Giulia e Luca.",
+            "title": "Ogni mese c’è un trofeo",
+            "text": "La classifica del mese riparte da zero per tutti, così resta in gara anche chi è indietro sull’anno.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/confirm.webp",
+            "alt": "Importazione su FantaRun: due corse valide per 75 minuti e tre non valide, perché troppo corta, inserita a mano o troppo veloce.",
+            "title": "Le corse arrivano dal telefono",
+            "text": "FantaRun legge gli allenamenti da iPhone o Android e spiega perché ne scarta qualcuno.",
+            "layout": "portrait"
+          },
+          {
+            "image": "/fantarun/media/contest.webp",
+            "alt": "Dettaglio di una corsa di Giulia su FantaRun con il percorso sulla mappa e la contestazione di Marco, che chiede se era una camminata.",
+            "title": "Gli arbitri sono gli amici",
+            "text": "Una corsa sospetta si può contestare entro 48 ore. Finché la contestazione resta, non conta.",
+            "layout": "portrait"
           }
         ]
       }

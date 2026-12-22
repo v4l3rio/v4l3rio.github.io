@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FantaRun: la gara tra amici che premia la costanza</title>
+<meta name="description" content="Una web app per una gara di corsa lunga un anno tra amici. Contano i minuti di ogni settimana, non la velocità. Le corse arrivano da Salute di Apple o da Google Health.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FantaRun: la gara tra amici che premia la costanza">
+<meta property="og:description" content="Una web app per una gara di corsa lunga un anno tra amici. Contano i minuti di ogni settimana, non la velocità. Le corse arrivano da Salute di Apple o da Google Health.">
+<meta property="og:url" content="https://v4l3rio.github.io/it/fantarun/">
+<meta property="og:image" content="https://v4l3rio.github.io/fantarun/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/fantarun/media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/fantarun/media/icon-180.png">
+<meta name="theme-color" content="#0b4dff">
+<link rel="alternate" hreflang="en" href="https://v4l3rio.github.io/fantarun/">
+<link rel="alternate" hreflang="it" href="https://v4l3rio.github.io/it/fantarun/">
+<link rel="alternate" hreflang="x-default" href="https://v4l3rio.github.io/fantarun/">
+<link rel="canonical" href="https://v4l3rio.github.io/it/fantarun/">
+<link rel="preload" href="/fantarun/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fantarun/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fantarun/page.css">
+</head>
+<body>
+<a class="skip" href="#main">26</a>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/it/fantarun/"><img src="/fantarun/media/icon.svg" alt="" width="34" height="34">FantaRun</a>
+  <nav aria-label="Principale">
+    <a class="nav-cv" href="/it/">CV di Valerio</a>
+    <a href="/fantarun/" hreflang="en" lang="en" aria-label="English">EN</a>
+    <a class="nav-go" href="#week">Guarda come funziona</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="h1"><div class="wrap hero-in">
+  <div class="hero-text">
+    <h1 id="h1"><span>Vince chi corre</span> <span>ogni settimana</span></h1>
+    <p class="lead">FantaRun è una gara di corsa tra amici che dura un anno. Fanno punti i minuti corsi ogni settimana: andare forte non serve.</p>
+    <div class="actions"><a class="btn btn-white" href="#week">Guarda come funziona</a><a class="btn btn-line" href="/it/">Leggi il CV di Valerio</a></div>
+    <p class="private">È una gara privata, da due a quattro persone. Si entra solo su invito.</p>
+    <svg class="trace" viewBox="0 0 700 170" aria-hidden="true"><path pathLength="1" d="M22 128C70 60 118 30 160 62S196 150 250 146 312 40 372 34 430 118 486 120 540 62 588 54 640 70 672 40"/><circle class="dot" cx="22" cy="128" r="11"/><circle class="ring" cx="672" cy="40" r="15"/></svg>
+  </div>
+  <div class="hero-phone"><figure class="phone"><img src="/fantarun/media/week.webp" width="780" height="1688" alt="FantaRun su telefono: 78 minuti corsi questa settimana, 130,2 punti e 29 settimane di fila, con ogni minuto che vale 1,67 punti" fetchpriority=high></figure><p>Schermate dell’app, con persone e corse inventate.</p></div>
+</div></section>
+
+<section class="week" id="week" aria-labelledby="rule-h"><div class="wrap">
+  <div class="head"><h2 id="rule-h">Servono 45 minuti a settimana</h2><p>Si sommano tutte le corse da lunedì a domenica, purché durino almeno 15 minuti. Ecco tre settimane diverse.</p></div>
+  <ul class="cases"><li><div class="case-t"><h3>30 minuti</h3><p>Sotto i 45 non conta niente.</p></div><div class="track" aria-hidden="true"><span class="fill off" style="--p:0.150"></span><span class="tick t45"></span><span class="tick t180"></span></div><p class="case-n"><b>0</b> minuti validi</p></li><li><div class="case-t"><h3>78 minuti</h3><p>Contano tutti.</p></div><div class="track" aria-hidden="true"><span class="fill" style="--p:0.390"></span><span class="tick t45"></span><span class="tick t180"></span></div><p class="case-n"><b>78</b> minuti validi</p></li><li><div class="case-t"><h3>200 minuti</h3><p>Oltre i 180 non si guadagna altro.</p></div><div class="track" aria-hidden="true"><span class="fill" style="--p:0.900"></span><span class=over></span><span class="tick t45"></span><span class="tick t180"></span></div><p class="case-n"><b>180</b> minuti validi</p></li></ul>
+  <p class="scale" aria-hidden="true"><span class="s45">45, il minimo</span><span class="s180">180, il massimo</span></p>
+</div></section>
+
+<section class="climb" aria-labelledby="climb-h"><div class="stage">
+  <div class="wrap climb-head"><h2 id="climb-h">Ogni settimana di fila vale di più</h2><p>I minuti si moltiplicano per un numero che sale a ogni settimana riuscita. Alla cinquantaduesima di fila valgono più del doppio.</p></div>
+  <ol class="weeks" data-bleed><li style="--k:0.4650"><b>×1,02</b><h3>Settimana 1</h3><p>60 minuti fanno 61,4 punti</p></li><li style="--k:0.5385"><b>×1,18</b><h3>Settimana 8</h3><p>60 minuti fanno 71,1 punti</p></li><li style="--k:0.6119"><b>×1,35</b><h3>Settimana 15</h3><p>60 minuti fanno 80,8 punti</p></li><li style="--k:0.6853"><b>×1,51</b><h3>Settimana 22</h3><p>60 minuti fanno 90,5 punti</p></li><li style="--k:0.7587"><b>×1,67</b><h3>Settimana 29</h3><p>60 minuti fanno 100,2 punti</p></li><li style="--k:0.8322"><b>×1,83</b><h3>Settimana 36</h3><p>60 minuti fanno 109,8 punti</p></li><li style="--k:0.9161"><b>×2,02</b><h3>Settimana 44</h3><p>60 minuti fanno 120,9 punti</p></li><li style="--k:1.0000"><b>×2,2</b><h3>Settimana 52</h3><p>60 minuti fanno 132 punti</p></li></ol>
+</div></section>
+
+<section class="streak" aria-labelledby="streak-h"><div class="wrap">
+  <div class="head"><h2 id="streak-h">Saltarne una si sente fino alla fine</h2><p>Se una settimana resta sotto i 45 minuti, la serie si azzera e il valore dei minuti torna a ×1,02.</p></div>
+  <figure class="chart">
+    <figcaption><b>Due amici corrono 60 minuti a settimana. Il secondo salta solo la settimana 26.</b> Ogni barra è una settimana: più è alta, più punti vale.</figcaption>
+    <div role="img" aria-label="Due righe di 52 barre. Chi corre sempre vede le barre salire fino alla fine e arriva a 5.028 punti. Chi salta la settimana 26 riparte dal basso e si ferma a 3.996.">
+      <div class="row"><p class="row-l"><span>Corre sempre</span><span><b>5.028</b> punti</span></p><div class="bars"><i style="--v:0.465"></i><i style="--v:0.476"></i><i style="--v:0.486"></i><i style="--v:0.496"></i><i style="--v:0.507"></i><i style="--v:0.517"></i><i style="--v:0.528"></i><i style="--v:0.539"></i><i style="--v:0.549"></i><i style="--v:0.559"></i><i style="--v:0.570"></i><i style="--v:0.580"></i><i style="--v:0.591"></i><i style="--v:0.602"></i><i style="--v:0.612"></i><i style="--v:0.623"></i><i style="--v:0.633"></i><i style="--v:0.643"></i><i style="--v:0.654"></i><i style="--v:0.664"></i><i style="--v:0.675"></i><i style="--v:0.686"></i><i style="--v:0.695"></i><i style="--v:0.706"></i><i style="--v:0.717"></i><i style="--v:0.727"></i><i style="--v:0.738"></i><i style="--v:0.748"></i><i style="--v:0.759"></i><i style="--v:0.769"></i><i style="--v:0.780"></i><i style="--v:0.790"></i><i style="--v:0.801"></i><i style="--v:0.811"></i><i style="--v:0.822"></i><i style="--v:0.832"></i><i style="--v:0.842"></i><i style="--v:0.853"></i><i style="--v:0.864"></i><i style="--v:0.874"></i><i style="--v:0.885"></i><i style="--v:0.895"></i><i style="--v:0.905"></i><i style="--v:0.916"></i><i style="--v:0.927"></i><i style="--v:0.937"></i><i style="--v:0.948"></i><i style="--v:0.958"></i><i style="--v:0.968"></i><i style="--v:0.979"></i><i style="--v:0.989"></i><i style="--v:1.000"></i></div></div>
+      <div class="row row2"><p class="row-l"><span>Salta una settimana</span><span><b>3.996</b> punti</span></p><div class="bars" style="--x:49.04%"><i style="--v:0.465"></i><i style="--v:0.476"></i><i style="--v:0.486"></i><i style="--v:0.496"></i><i style="--v:0.507"></i><i style="--v:0.517"></i><i style="--v:0.528"></i><i style="--v:0.539"></i><i style="--v:0.549"></i><i style="--v:0.559"></i><i style="--v:0.570"></i><i style="--v:0.580"></i><i style="--v:0.591"></i><i style="--v:0.602"></i><i style="--v:0.612"></i><i style="--v:0.623"></i><i style="--v:0.633"></i><i style="--v:0.643"></i><i style="--v:0.654"></i><i style="--v:0.664"></i><i style="--v:0.675"></i><i style="--v:0.686"></i><i style="--v:0.695"></i><i style="--v:0.706"></i><i style="--v:0.717"></i><i style="--v:0.000" class=skip-week></i><i style="--v:0.465"></i><i style="--v:0.476"></i><i style="--v:0.486"></i><i style="--v:0.496"></i><i style="--v:0.507"></i><i style="--v:0.517"></i><i style="--v:0.528"></i><i style="--v:0.539"></i><i style="--v:0.549"></i><i style="--v:0.559"></i><i style="--v:0.570"></i><i style="--v:0.580"></i><i style="--v:0.591"></i><i style="--v:0.602"></i><i style="--v:0.612"></i><i style="--v:0.623"></i><i style="--v:0.633"></i><i style="--v:0.643"></i><i style="--v:0.654"></i><i style="--v:0.664"></i><i style="--v:0.675"></i><i style="--v:0.686"></i><i style="--v:0.695"></i><i style="--v:0.706"></i><i style="--v:0.717"></i><i style="--v:0.727"></i><span class="gap">Qui salta, e si riparte da ×1,02</span></div></div>
+      <p class="axis"><span>Settimana 1</span><span>Settimana 52</span></p>
+    </div>
+  </figure>
+  <div class="after"><p class="cost">A fine anno quella settimana costa 1.032 punti.</p><p>Per gli imprevisti c’è il congelamento: uno ogni due mesi. Quella settimana non fa punti, ma la serie resta salva.</p></div>
+</div></section>
+
+<section class="table" aria-labelledby="table-h"><div class="wrap">
+  <h2 id="table-h">Una sfida a settimana, una al mese, una all’anno</h2>
+  <ol class="podium"><li class="pod1"><figure class="phone"><img src="/fantarun/media/board.webp" width="780" height="1688" alt="Classifica dell’anno: Marco primo con 4.575,9 punti, poi Valerio, Giulia e Luca, e sotto i trofei dei mesi" loading=lazy></figure><div class="block"><h3>L’anno</h3><p>La somma di 52 settimane decide chi vince la gara.</p></div></li><li class="pod2"><figure class="phone"><img src="/fantarun/media/month.webp" width="780" height="1688" alt="Classifica di dicembre: i punti fatti da ogni giocatore solo in quel mese" loading=lazy></figure><div class="block"><h3>Il mese</h3><p>Ogni mese c’è un trofeo, e si riparte tutti da zero.</p></div></li><li class="pod3"><figure class="phone"><img src="/fantarun/media/challenge.webp" width="780" height="1688" alt="La sfida della settimana: 78 minuti per Valerio, 52 per Marco, 35 per Giulia e 30 per Luca" loading=lazy></figure><div class="block"><h3>La settimana</h3><p>Chi ha corso più minuti, e chi è ancora sotto i 45.</p></div></li></ol>
+</div></section>
+
+<section class="import" aria-labelledby="imp-h"><div class="wrap">
+  <div class="head"><h2 id="imp-h">Le corse arrivano dal telefono</h2><p>I minuti non si scrivono a mano. FantaRun legge gli allenamenti già registrati su iPhone o Android.</p></div>
+  <div class="path">
+    <svg class="route" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-40 330C80 400 190 60 330 120S470 380 600 300 760 40 880 110 1060 360 1240 90"/></svg>
+    <ol class="imports"><li><div class="imp-t"><h3>Scegli il file di Salute</h3><p>L’iPhone esporta tutti i dati sanitari in un unico file. FantaRun lo legge dentro il browser, un pezzo alla volta: il file non lascia il telefono.</p></div><figure class="phone"><img src="/fantarun/media/import.webp" width="780" height="1688" alt="Importazione da iPhone: quattro passi per esportare il file di Salute e l’interruttore Nascondi casa" loading=lazy></figure></li><li><div class="imp-t"><h3>Controlli che cosa entra</h3><p>Vengono proposte solo le corse. Per quelle scartate c’è il motivo: troppo corta, troppo veloce, inserita a mano.</p></div><figure class="phone"><img src="/fantarun/media/confirm.webp" width="780" height="1688" alt="Due corse valide con la spunta e tre non valide, ognuna con il motivo dello scarto" loading=lazy></figure></li><li><div class="imp-t"><h3>Confermi e sali</h3><p>Solo ora partono le corse scelte. Se vuoi, il percorso perde i primi e gli ultimi 200 metri, così nessuno vede dove abiti.</p></div><figure class="phone"><img src="/fantarun/media/done.webp" width="780" height="1688" alt="Schermata finale: più 75 minuti in classifica" loading=lazy></figure></li></ol>
+  </div>
+  <p class="android">Con Android il file non serve: le corse arrivano da Google Health, dopo il tuo permesso.</p>
+</div></section>
+
+<section class="ref" aria-labelledby="ref-h"><div class="wrap ref-in">
+  <figure class="phone"><img src="/fantarun/media/contest.webp" width="780" height="1688" alt="Dettaglio di una corsa di Giulia con il percorso sulla mappa e la contestazione di Marco: più lenta del solito, era una camminata?" loading=lazy></figure>
+  <div><h2 id="ref-h">Gli arbitri sono gli amici</h2><p class="ref-p">Il server scarta le corse impossibili e segnala quelle strane. Per il resto ci si controlla a vicenda.</p><dl class="figures"><div><dt>5,5–15 km/h</dt><dd>La velocità media accettata. Più lento è una camminata, più veloce probabilmente è una bici.</dd></div><div><dt>130</dt><dd>Passi al minuto. Sotto, la corsa vale ma viene segnalata agli altri.</dd></div><div><dt>48 ore</dt><dd>Il tempo per contestare la corsa di un amico. Finché la contestazione resta, quella corsa non conta.</dd></div></dl></div>
+</div></section>
+
+<section class="maker" aria-labelledby="who-h"><div class="wrap">
+  <h2 id="who-h">L’ho fatto io</h2>
+  <p class="who">Sono Valerio e FantaRun è per il mio gruppo di amici. La prima stagione va dal 4 gennaio 2027 al 2 gennaio 2028.</p>
+  <h3>Com’è costruita</h3>
+  <dl class="figures"><div><dt>Python</dt><dd>FastAPI calcola punti, serie e classifiche. Le regole stanno solo sul server e i totali si ricalcolano sempre dalle corse.</dd></div><div><dt>JavaScript</dt><dd>L’app si installa sul telefono e non usa framework. Apre lo ZIP di Salute e legge i percorsi da sola.</dd></div><div><dt>Google Cloud</dt><dd>Cloud Run, Firestore e Firebase Hosting, creati con Terraform. Il server si spegne quando nessuno lo usa.</dd></div><div><dt>216 test</dt><dd>Controllano regole, importazione, accessi e salvataggi.</dd></div><div><dt>1 €</dt><dd>È il tetto di spesa mensile. Se ci si arriva, una funzione scollega la fatturazione.</dd></div></dl>
+</div></section>
+
+<section class="close" aria-labelledby="close-h"><div class="wrap">
+  <h2 id="close-h">Lunedì si riparte da zero minuti</h2>
+  <div class="actions"><a class="btn btn-white" href="/it/">Leggi il CV di Valerio</a><a class="btn btn-line" href="/it/paddly/">Vedi Paddly</a></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="#main" aria-label="FantaRun, torna in cima"><img src="/fantarun/media/icon.svg" alt="" width="34" height="34">FantaRun</a>
+  <ul>
+    <li><a href="/it/">CV di Valerio</a></li><li><a href="mailto:diziovalerio@gmail.com">Scrivi a Valerio</a></li>
+    <li><a href="https://github.com/v4l3rio">GitHub</a></li><li><a href="https://www.linkedin.com/in/valerio-di-zio-a343b8217">LinkedIn</a></li>
+    <li><a href="/fantarun/" hreflang="en" lang="en">English</a></li>
+  </ul>
+  <p class="legal">© 2026 Valerio Di Zio<br>FantaRun è un progetto personale. Apple, iPhone, Android e Google Health sono marchi dei rispettivi proprietari. Mappe © OpenStreetMap contributors.</p>
+</div></footer>
+</body>
+</html>

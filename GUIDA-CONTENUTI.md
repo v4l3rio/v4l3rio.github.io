@@ -71,6 +71,8 @@ Per una certificazione in preparazione usa `inPreparation: true`. Quando è otte
 
 ## Aggiungere una storia (progetto personale)
 
+Le regole per progettare la pagina del progetto (`public/<progetto>/`) sono in [GUIDA-PAGINE-PROGETTO.md](GUIDA-PAGINE-PROGETTO.md). Qui sotto c’è solo la voce nei file di contenuto.
+
 Ogni progetto personale è un elemento di `sideProjects.items`, in entrambi i file (le due lingue sono indipendenti). L'ordine della lista è l'ordine degli anelli.
 
 ```json
