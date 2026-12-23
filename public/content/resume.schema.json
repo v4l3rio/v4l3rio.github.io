@@ -203,6 +203,12 @@
         },
         "filterByTech": {
           "type": "string"
+        },
+        "showMore": {
+          "type": "string"
+        },
+        "showLess": {
+          "type": "string"
         }
       },
       "required": [
@@ -268,7 +274,9 @@
         "downloadError",
         "contentError",
         "howIWorked",
-        "filterByTech"
+        "filterByTech",
+        "showMore",
+        "showLess"
       ],
       "additionalProperties": false
     },
@@ -593,6 +601,10 @@
               "type": "string",
               "minLength": 1
             },
+            "ctaShort": {
+              "type": "string",
+              "minLength": 1
+            },
             "liveCta": {
               "type": "string",
               "minLength": 1
@@ -615,6 +627,7 @@
             "play",
             "slideOf",
             "cta",
+            "ctaShort",
             "liveCta",
             "progress"
           ],

@@ -101,8 +101,9 @@ export function SideProjects({ data }: { data: Data }) {
           </a>
           <div className="story-item-copy">
             <h3>{item.name}</h3>
-            <p>{item.summary}</p>
-            <Button data-stable-hit="" asChild shape="card"><a href={item.pageUrl}>{labels.cta}<span className="sr-only">: {item.name}</span></a></Button>
+            {item.category && <p className="story-category">{item.category}</p>}
+            <p className="story-summary">{item.summary}</p>
+            <Button data-stable-hit="" asChild shape="card"><a href={item.pageUrl}><span className="cta-long">{labels.cta}</span><span className="cta-short" aria-hidden="true">{labels.ctaShort}</span><span className="sr-only">: {item.name}</span></a></Button>
           </div>
         </li>;
       })}

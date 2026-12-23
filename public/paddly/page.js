@@ -24,4 +24,15 @@
   screens.addEventListener('pointerdown', e => { x = e.clientX; });
   screens.addEventListener('pointerup', e => { if (x !== null && Math.abs(e.clientX - x) > 40) go(at + (e.clientX < x ? 1 : -1)); x = null; });
   screens.addEventListener('pointercancel', () => { x = null; });
+
+  // phones: one table of rules at a time, and a league strip the keyboard can reach
+  const tabs = $$('.tabs button'), sides = $$('.side');
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+    tabs.forEach((t, k) => t.setAttribute('aria-pressed', k === i));
+    sides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('go', k === i); });
+  }));
+  const phone = matchMedia('(max-width: 699px)'), trio = $('.trio');
+  const reach = () => phone.matches ? trio.setAttribute('tabindex', '0') : trio.removeAttribute('tabindex');
+  phone.addEventListener('change', reach);
+  reach();
 })();

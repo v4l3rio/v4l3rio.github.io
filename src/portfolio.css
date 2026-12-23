@@ -232,6 +232,117 @@ mark { background: color-mix(in srgb, var(--v-olive) 38%, transparent); color: v
   .thesis-project { padding: 24px; }
   .grade { display: block; margin: 6px 0 0; }
 }
+/* Phone only, decided here: entries fold to their essentials and long lists become swipe strips. */
+.fold-toggle { display: none; }
+
+@media (max-width: 760px) {
+  :root { --section-space: 48px; --reading-size: 17px; --page-gutter: 18px; }
+  .site-header { min-height: 68px; padding-block: 10px; }
+
+  /* Who, what and the CV on the first screen: the buttons come before the text. */
+  .hero { padding-top: 24px; }
+  .hero-copy { display: flex; flex-direction: column; min-width: 0; }
+  .hero-role { margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(56px, 16vw, 80px); margin-bottom: 20px; }
+  .hero-actions { order: 1; margin: 0 0 22px; gap: 8px; }
+  .hero-actions .v-btn { flex: 1 1 auto; padding-inline: 14px; }
+  .hero-profile { order: 2; font-size: 17px; line-height: 1.55; }
+  .hero-profile.is-folded p + p { display: none; }
+  .hero-profile.is-folded p:first-of-type { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .hero-profile .fold-toggle { margin-top: 0; }
+  .hero-footer { margin-top: 0; padding: 4px 0; gap: 0 20px; align-items: center; }
+  .hero-footer a { margin: 0; }
+
+  .fold-toggle { display: inline-flex; align-items: center; justify-self: start; align-self: flex-start; gap: 8px; min-height: 44px; margin-top: 6px; padding: 0; font: inherit; font-size: 16px; font-weight: 600; color: var(--portfolio-accent); background: none; cursor: pointer; }
+  .fold-toggle svg { width: 16px; height: 16px; transition: transform .2s; }
+  .fold-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  /* What a tap reveals arrives softly instead of jumping in. */
+  :has(> .fold-toggle[aria-expanded="true"]) :is(.job-details li + li, .job-stack, .callout, .thesis-detail > p + p, p + p:not(.project-tech)) { animation: fold-in .25s ease-out; }
+  @keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } }
+  .job.is-folded .job-details li + li,
+  .job.is-folded .job-stack,
+  .job.is-folded .callout,
+  .thesis-project.is-folded .thesis-detail > p + p,
+  .thesis-project.is-folded .callout,
+  .project-row.is-folded .callout,
+  .project-row.is-folded > div:nth-child(2) > p:first-child ~ p:not(.project-tech) { display: none; }
+  .job.is-folded .job-summary,
+  .thesis-project.is-folded .thesis-detail > p:first-child,
+  .project-row.is-folded > div:nth-child(2) > p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+  /* One row of filters, swiped sideways. The padding keeps the focus ring inside the scroll box. */
+  .tech-filter { margin-top: 20px; }
+  .tech-filter-label { margin-bottom: 2px; }
+  .tech-filter-group { display: flex; flex-wrap: nowrap; justify-content: flex-start; width: auto; max-width: none; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--page-gutter) * -1); padding: 9px var(--page-gutter); scroll-padding-inline: var(--page-gutter); }
+  .tech-filter-group::-webkit-scrollbar { display: none; }
+  .tech-filter-item { flex: none; }
+
+  .experience-main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .experience-main > * { min-width: 0; }
+  .hero, .about-section, .contact-layout, .toolkit, .thesis-project { grid-template-columns: minmax(0, 1fr); }
+  .section-heading h2 { font-size: 30px; }
+  .eyebrow { margin-bottom: 10px; }
+  .job + .job { margin-top: 20px; padding-top: 20px; }
+  .job-heading .metadata { margin-top: 4px; }
+  .job-role { margin: 6px 0 10px; }
+  .job-team { margin: -6px 0 10px; }
+  .confidentiality { margin-top: 16px; }
+
+  /* Swipe strips bleed to both edges; the next card peeks in. */
+  /* position: a screen-reader-only label inside a card must stay inside the strip, or it widens the whole page. */
+  .toolkit-strip, .project-list, .credential-strip { position: relative; display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--page-gutter) * -1); padding: 4px var(--page-gutter); scroll-padding-inline: var(--page-gutter); }
+  .toolkit-strip::-webkit-scrollbar, .project-list::-webkit-scrollbar, .credential-strip::-webkit-scrollbar { display: none; }
+  .toolkit-strip:focus-visible, .project-list:focus-visible, .credential-strip:focus-visible { outline-offset: -3px; }
+
+  .toolkit { margin-top: 32px; padding-top: 28px; gap: 16px; }
+  .toolkit > * { min-width: 0; }
+  .toolkit-strip { align-items: stretch; }
+  .toolkit dl { display: flex; gap: 12px; min-width: auto; }
+  .toolkit dl > div { flex: 0 0 calc((100vw - var(--page-gutter) * 2) * .82); scroll-snap-align: start; padding: 16px 18px; background: var(--v-paper); border: 1px solid var(--v-border); border-radius: 12px; }
+  .toolkit dd { font-size: 16px; }
+
+  .projects-heading { margin-bottom: 24px; }
+  .projects-heading h2 { font-size: 30px; }
+  .projects-heading > p { margin-top: 12px; }
+  .thesis-project { padding: 22px; gap: 14px; }
+  .thesis-title h3 { font-size: 38px; margin-bottom: 6px; }
+  .thesis-title .eyebrow { margin-bottom: 8px; }
+  .link-group { margin-top: 10px; gap: 0 24px; }
+  .thesis-project > .fold-toggle { margin-top: -10px; }
+
+  .project-list { margin-top: 16px; }
+  .project-row { flex: 0 0 calc((100vw - var(--page-gutter) * 2) * .85); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--v-paper); border: 1px solid var(--v-border); border-radius: var(--r-card); }
+  .thesis-project { border: 1px solid var(--v-border); }
+  .project-row h3 { font-size: 24px; }
+  .project-category { margin-top: 2px; }
+  .project-team { margin-top: 4px; }
+  .project-tech { margin-top: 8px; }
+  .project-row .callout { margin-top: 14px; }
+  .project-row > .fold-toggle { order: 1; margin-top: -4px; }
+  .project-links { order: 2; margin-top: -6px; row-gap: 0; }
+  /* Cards share one height until one is opened, so a closed card never stretches into empty space. */
+  .project-list:not(:has([aria-expanded="true"])) { align-items: stretch; }
+  .project-row .project-links { margin-top: auto; }
+  .project-archive { margin-top: 16px; }
+
+  .about-section { gap: 24px; }
+  .about-heading h2 { font-size: 30px; }
+  .about-details { gap: 22px; }
+  .about-details h3 { font-size: 22px; margin-bottom: 6px; }
+  .education-record .eyebrow { margin-bottom: 6px; }
+  .credentials { min-width: 0; padding-top: 24px; }
+  .credentials > h3 { font-size: 22px; margin-bottom: 12px; }
+  .credential-strip { align-items: stretch; }
+  .credential, .credential + .credential { flex: 0 0 calc((100vw - var(--page-gutter) * 2) * .82); scroll-snap-align: start; padding: 16px 18px; border: 1px solid var(--v-border); border-radius: 12px; background: var(--v-paper); }
+
+  .contact-layout { gap: 24px; }
+  .contact-section h2 { font-size: 44px; }
+  .contact-section .eyebrow { margin-bottom: 8px; }
+  .contact-copy, .email-link { margin-top: 12px; }
+  .cv-downloads { gap: 10px; padding-top: 20px; }
+  .cv-downloads .metadata { margin-bottom: 4px; }
+  .site-footer { padding-block: 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }

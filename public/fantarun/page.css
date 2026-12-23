@@ -155,4 +155,51 @@ h1{font-size:min(16.4cqi,24svh);line-height:.88;letter-spacing:-.012em}h1 span{d
     }
   }
 }
+/* Phones: repeated things are swiped sideways and the multiplier turns like a counter while you scroll. */
+.year{display:none}
+@media (max-width:759px){
+  .week,.streak,.table,.import,.ref,.maker{padding-block:50px}
+  .hero{padding-block:22px 40px}.hero-in{gap:22px}.lead{margin:16px 0 20px}.hero .btn-line{display:none}.private{margin-top:12px}
+  .trace{max-height:64px;margin-top:14px}.hero-phone .phone{--w:min(264px,70vw)}
+  .cases{margin-top:18px}.cases li{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding-block:16px}
+  .case-t{grid-area:1/1}.case-n{grid-area:1/2;margin:0;text-align:right;line-height:1.25}.case-n b{display:block;margin:0;font-size:2.7rem}.track{grid-area:2/1/auto/span 2;height:34px}
+  .chart{margin-top:26px}.chart figcaption{margin-bottom:22px}.row+.row{margin-top:26px}.bars{height:92px}.row2 .bars{margin-top:40px}.after{margin-top:32px;gap:14px}
+  .podium,.path{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .podium::-webkit-scrollbar,.path::-webkit-scrollbar,.reel::-webkit-scrollbar{display:none}
+  .podium{display:flex;gap:14px;margin-top:26px;padding-block:6px 4px}
+  .podium li{flex:0 0 min(78vw,320px);scroll-snap-align:start;grid-template-rows:auto 1fr}.podium .phone{--w:min(62vw,250px)}
+  .block{margin-top:14px;padding:18px 18px 20px}.block h3{font-size:1.8rem;margin-bottom:4px}
+  .path{margin-top:26px;padding-bottom:44px;display:grid}
+  .imports{grid-area:1/1;display:flex;gap:18px;width:max-content}.imports li{flex:0 0 min(78vw,320px);width:min(78vw,320px);scroll-snap-align:start;grid-template-rows:auto 1fr;gap:18px;align-items:end}.imports .phone{--w:min(58vw,232px)}
+  .imp-t{align-self:start}.imp-t h3{font-size:1.7rem;margin-bottom:6px}
+  .route{grid-area:1/1;display:block;align-self:end;width:calc(100% + 2*var(--pad));margin-left:calc(-1*var(--pad));max-width:none;height:230px}
+  .route path{fill:none;stroke:var(--blue);stroke-width:10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .android{margin-top:0}
+  .ref-in{gap:0}.ref-in>div{display:contents}.ref h2,.ref-p,.ref .figures{justify-self:stretch}.ref h2{order:1}.ref-p{order:2;margin-top:14px}.ref .phone{order:3;--w:min(56vw,214px);margin-top:26px}.ref .figures{order:4;margin-top:28px}
+  .figures>div{grid-template-columns:7.6rem minmax(0,1fr);gap:16px;padding-block:14px}.figures dt{font-size:1.5rem}.figures dd{font-size:1rem;line-height:1.42}
+  .maker h3{margin-top:34px}.maker .figures{margin-top:12px}.who{margin-top:14px}
+}
+@media (max-width:359px){.scale .s45{left:0;transform:none}.figures>div{grid-template-columns:1fr;gap:4px}}
+@media (max-width:699px){
+  .stage{padding-block:60px}
+  .reel{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;margin-top:30px}
+  .weeks{--big:48vw;display:flex;align-items:flex-end;gap:32px;width:max-content;margin:0}.weeks li{flex:0 0 76vw;scroll-snap-align:start}.weeks h3{font-size:2rem}
+}
+@supports (animation-timeline:view()){@media (max-width:699px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+  .climb{height:220svh;view-timeline-name:--climb;animation:depth linear both;animation-timeline:--climb;animation-range:contain}
+  .stage{position:sticky;top:0;height:100svh;padding-block:40px 34px;display:flex;flex-direction:column;justify-content:space-between;overflow:clip}
+  .reel{--h:calc(var(--big)*.8 + 118px);--big:min(58vw,40svh);height:var(--h);overflow:clip;margin:0}
+  .weeks{--big:inherit;display:block;width:auto;animation:reel linear both;animation-timeline:--climb;animation-range:contain 3% contain 97%}
+  .weeks li{height:var(--h);display:flex;flex-direction:column;justify-content:flex-end}.weeks p{font-size:1.15rem}
+  .year{display:block;height:64px;margin-inline:var(--pad);position:relative;--t:repeating-linear-gradient(90deg,#fff 0 calc(100%/52 - 3px),#0000 0 calc(100%/52))}
+  .year::before,.year::after{content:"";position:absolute;inset:0;background:var(--t)}.year::before{opacity:.28}
+  .year::after{animation:year linear both;animation-timeline:--climb;animation-range:contain 3% contain 97%}
+  @keyframes year{from{clip-path:inset(0 98.1% 0 0)}to{clip-path:inset(0)}}
+  @keyframes reel{0.0%,3.6%{transform:translateY(0%)}10.7%,17.9%{transform:translateY(-12.5%)}25.0%,32.2%{transform:translateY(-25%)}39.3%,46.5%{transform:translateY(-37.5%)}53.5%,60.7%{transform:translateY(-50%)}67.8%,75.0%{transform:translateY(-62.5%)}82.1%,89.3%{transform:translateY(-75%)}96.4%,100.0%{transform:translateY(-87.5%)}}
+  @keyframes depth{to{background-color:var(--deep)}}
+}}
+@supports (animation-timeline:view()){@media (max-width:759px) and (prefers-reduced-motion:no-preference){
+  .podium .phone{transform-origin:bottom;animation:center linear both;animation-timeline:view(inline)}@keyframes center{0%,100%{transform:scale(.86)}38%,62%{transform:none}}
+  .path{scroll-timeline:--swipe x}.route path{stroke-dasharray:1 2;animation:swipe linear both;animation-timeline:--swipe}@keyframes swipe{from{stroke-dashoffset:.68}to{stroke-dashoffset:0}}
+}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

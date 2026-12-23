@@ -64,7 +64,9 @@
     "downloadError": "I couldn’t generate the CV. Please try again in a moment.",
     "contentError": "I couldn’t refresh the content. Please try reloading the page.",
     "howIWorked": "How I worked",
-    "filterByTech": "Filter by technology"
+    "filterByTech": "Filter by technology",
+    "showMore": "Read more",
+    "showLess": "Show less"
   },
   "person": {
     "name": "Valerio Di Zio",
@@ -253,6 +255,7 @@
       "play": "Play story",
       "slideOf": "{name}, slide {current} of {total}",
       "cta": "See the full project",
+      "ctaShort": "Full project",
       "liveCta": "Open paddly.it",
       "progress": "Story progress"
     },

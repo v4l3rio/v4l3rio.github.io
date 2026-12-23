@@ -8,6 +8,8 @@ import { copy, getContent, loadContent, links as fallbackLinks, type Language } 
 import { DownloadLink } from "./DownloadLink";
 import { TechFilter } from "./TechFilter";
 import { SideProjects } from "./SideProjects";
+import { Fold } from "./components/Fold";
+import { usePhone } from "./lib/use-phone";
 import { highlight, jobId, jobTexts, mentions, projectId, projectTexts, usedIn } from "./lib/tech-filter";
 
 function ExternalLink({ href, children, className = "text-link" }: { href: string; children: ReactNode; className?: string }) {
@@ -29,6 +31,10 @@ export function App({ language = "en" }: { language?: Language }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const phone = usePhone();
+  /** A swipe strip has to be focusable to be scrolled from the keyboard; elsewhere it is a plain box. */
+  const strip = (label: string) => phone ? { tabIndex: 0, role: "region", "aria-label": label } : {};
+  const fold = { ready: mounted, term: selected, moreLabel: t.showMore, lessLabel: t.showLess };
   const hl = (text: string) => highlight(text, selected);
   const dim = (texts: (string | undefined)[]) => selected && !mentions(selected, texts) ? "is-dim" : "";
   const links = { email: `mailto:${person.email}`, github: person.githubUrl, linkedin: person.linkedinUrl, cv: fallbackLinks.cv };
@@ -96,9 +102,9 @@ export function App({ language = "en" }: { language?: Language }) {
         <div className="hero-copy">
           <p className="hero-role">{person.role}</p>
           <h1 id="hero-title">{[person.name.split(" ")[0], person.name.split(" ").slice(1).join(" ")].filter(Boolean).map((line, index) => <span key={index}>{index > 0 && <br />}{line}</span>)}<span className="name-dot">.</span></h1>
-          <div className="hero-profile">
+          <Fold as="div" className="hero-profile" ready={mounted} name={person.name} moreLabel={t.showMore} lessLabel={t.showLess}>
             {data.profile.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-          </div>
+          </Fold>
           <div className="hero-actions">
             <Button data-stable-hit="" asChild size="lg" shape="card"><a href="#projects">{t.viewWork}</a></Button>
             <Button data-motion="off" data-stable-hit="" asChild size="lg" variant="outline" shape="card"><DownloadLink language={language} label={t.download} preparingLabel={t.preparingPdf} onError={() => setDownloadError(true)} onContent={value => { setDownloadError(false); if (value.language === language) setData(value); }} /></Button>
@@ -119,37 +125,37 @@ export function App({ language = "en" }: { language?: Language }) {
         <div className="section-heading"><p className="eyebrow">{t.work}</p><h2 id="experience-title">{t.workIntro}</h2>
           {mounted && data.filters?.length ? <TechFilter label={t.filterByTech} filters={data.filters} selected={selected} onSelect={setSelected} hits={selected ? usedIn(selected, data) : []} /> : null}</div>
         <div className="experience-list">
-          {experience.map((job, index) => <article id={jobId(job)} className={`job ${index === 0 ? "current-job" : ""} ${dim(jobTexts(job))}`.trim()} key={job.company}>
+          {experience.map((job, index) => <Fold {...fold} id={jobId(job)} name={job.company} match={!!selected && mentions(selected, jobTexts(job))} className={`job ${index === 0 ? "current-job" : ""} ${dim(jobTexts(job))}`.trim()} key={job.company}>
             <div className="job-heading"><h3>{job.company}</h3><p className="metadata">{job.date}</p></div>
             <p className="job-role">{hl(job.role)}</p>
             {job.team && <p className="metadata job-team">{job.team}</p>}
-            {job.details.length > 1 ? <ul className="job-details">{job.details.map(detail => <li key={detail}>{hl(detail)}</li>)}</ul> : <p>{hl(job.details[0])}</p>}
+            {job.details.length > 1 ? <ul className="job-details">{job.details.map(detail => <li key={detail}>{hl(detail)}</li>)}</ul> : <p className="job-summary">{hl(job.details[0])}</p>}
             {job.stack && <div className="job-stack"><h4>{hl(job.stack.title)}</h4><dl>{job.stack.groups.map(group => <div key={group.label}><dt>{hl(group.label)}</dt><dd>{hl(group.items.join(", "))}</dd></div>)}</dl></div>}
             <Callout label={t.howIWorked} items={job.process} term={selected} />
-          </article>)}
+          </Fold>)}
           <p className="confidentiality metadata">{t.workPrivacy}</p>
         </div>
         </div>
         <div className="toolkit" aria-labelledby="toolkit-title">
           <div className="toolkit-heading"><h3 id="toolkit-title">{t.skills}</h3><p className="metadata">{t.skillsIntro}</p></div>
-          <dl>{skills.map(skill => <div key={skill.id} className={skill.wide ? "toolkit-wide" : undefined}>
+          <div className="toolkit-strip" data-bleed="" {...strip(t.skills)}><dl>{skills.map(skill => <div key={skill.id} className={skill.wide ? "toolkit-wide" : undefined}>
             <dt>{skill.label}</dt><dd>{skill.value}</dd>
-          </div>)}</dl>
+          </div>)}</dl></div>
         </div>
       </section>
 
       <section className="projects-section section" id="projects" aria-labelledby="projects-title">
         <div className="container">
           <div className="projects-heading"><div><p className="eyebrow">{t.universityWork}</p><h2 id="projects-title">{t.selectedProjects}</h2></div><p>{t.projectsIntro}</p></div>
-          {projects.length > 0 && <article id={projectId(projects[0])} className={`thesis-project ${dim(projectTexts(projects[0]))}`.trim()}>
+          {projects.length > 0 && <Fold {...fold} id={projectId(projects[0])} name={projects[0].name} match={!!selected && mentions(selected, projectTexts(projects[0]))} className={`thesis-project ${dim(projectTexts(projects[0]))}`.trim()}>
             <div className="thesis-title"><p className="eyebrow">{t.thesis}</p><h3>{projects[0].name}</h3><p>{projects[0].category}</p>{projects[0].team && <p className="metadata project-team">{projects[0].team}</p>}<p className="metadata">{hl(projects[0].tech)}</p></div>
             <div className="thesis-detail"><p>{hl(projects[0].description)}</p>{projects[0].note && <p>{hl(projects[0].note)}</p>}<Callout label={t.howIWorked} items={projects[0].process} term={selected} /><div className="link-group"><ExternalLink href={projects[0].repo}>{t.repository}</ExternalLink>{projects[0].proof && <ExternalLink href={projects[0].proof}>{projects[0].proofType === "dataset" ? t.dataset : t.documentation}</ExternalLink>}</div></div>
-          </article>}
-          <div className="project-list">{projects.slice(1).map(project => <article id={projectId(project)} className={`project-row ${dim(projectTexts(project))}`.trim()} key={project.name}>
+          </Fold>}
+          <div className="project-list" data-bleed="" {...strip(t.selectedProjects)}>{projects.slice(1).map(project => <Fold {...fold} id={projectId(project)} name={project.name} match={!!selected && mentions(selected, projectTexts(project))} className={`project-row ${dim(projectTexts(project))}`.trim()} key={project.name}>
             <div><h3>{project.name}</h3><p className="project-category">{project.category}</p>{project.team && <p className="metadata project-team">{project.team}</p>}</div>
             <div><p>{hl(project.description)}</p>{project.note && <p>{hl(project.note)}</p>}<Callout label={t.howIWorked} items={project.process} term={selected} /><p className="metadata project-tech">{hl(project.tech)}</p></div>
             <div className="project-links"><ExternalLink href={project.repo}>{t.github}</ExternalLink>{project.proof && <ExternalLink href={project.proof}>{t.documentation}</ExternalLink>}</div>
-          </article>)}</div>
+          </Fold>)}</div>
           <Accordion data-motion="off" type="single" collapsible appearance="editorial" className="project-archive">
             <AccordionItem value="archive"><AccordionTrigger>{t.archive}</AccordionTrigger><AccordionContent><p>{t.archiveIntro}</p><ul>{archive.map(project => <li key={project.name}>{project.url ? <ExternalLink href={project.url}>{project.name}</ExternalLink> : <span className="archive-name">{project.name}</span>}<span className="metadata">{project.year}</span></li>)}</ul></AccordionContent></AccordionItem>
           </Accordion>
@@ -163,10 +169,10 @@ export function App({ language = "en" }: { language?: Language }) {
           <div><h3>{t.languages}</h3><p>{t.languageDetail}</p></div>
           <div><h3>{t.interests}</h3><p>{t.interestsDetail}</p></div>
         </div>
-        <div className="credentials"><h3>{t.credentials}</h3>{credentials.map(item => <article className="credential" key={item.title}>
+        <div className="credentials"><h3>{t.credentials}</h3><div className="credential-strip" data-bleed="" {...strip(t.credentials)}>{credentials.map(item => <article className="credential" key={item.title}>
           <h4>{item.title}</h4><p className="metadata">{item.issuer} · {item.date}</p>
           {item.inPreparation && <p className="eyebrow">{t.preparation}</p>}{item.credentialId && <p className="metadata">ID: {item.credentialId}</p>}{item.url ? <ExternalLink href={item.url}>{t.credential}</ExternalLink> : !item.inPreparation && <p className="metadata">{t.completion}</p>}
-        </article>)}</div>
+        </article>)}</div></div>
       </section>
 
       <section className="contact-section section" id="contact" aria-labelledby="contact-title"><div className="container contact-layout">

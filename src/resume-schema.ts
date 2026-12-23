@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const textKeys = ["skip", "navLabel", "menu", "close", "work", "projects", "about", "contact", "otherLanguage", "themeLight", "themeDark", "viewWork", "download", "location", "availability", "focus", "workIntro", "current", "workPrivacy", "skills", "skillsIntro", "projectsIntro", "thesis", "repository", "dataset", "documentation", "archive", "archiveIntro", "education", "degree", "university", "grade", "languages", "languageDetail", "interests", "interestsDetail", "qualifications", "credentials", "credential", "completion", "preparation", "target", "contactTitle", "contactCopy", "italianCV", "englishCV", "footer", "error", "errorCopy", "retry", "universityWork", "selectedProjects", "cvTitle", "cvFormat", "github", "linkedin", "home", "copyright", "preparingPdf", "downloadError", "contentError", "howIWorked", "filterByTech"] as const;
+const textKeys = ["skip", "navLabel", "menu", "close", "work", "projects", "about", "contact", "otherLanguage", "themeLight", "themeDark", "viewWork", "download", "location", "availability", "focus", "workIntro", "current", "workPrivacy", "skills", "skillsIntro", "projectsIntro", "thesis", "repository", "dataset", "documentation", "archive", "archiveIntro", "education", "degree", "university", "grade", "languages", "languageDetail", "interests", "interestsDetail", "qualifications", "credentials", "credential", "completion", "preparation", "target", "contactTitle", "contactCopy", "italianCV", "englishCV", "footer", "error", "errorCopy", "retry", "universityWork", "selectedProjects", "cvTitle", "cvFormat", "github", "linkedin", "home", "copyright", "preparingPdf", "downloadError", "contentError", "howIWorked", "filterByTech", "showMore", "showLess"] as const;
 const textShape = Object.fromEntries(textKeys.map(key => [key, z.string()])) as Record<typeof textKeys[number], z.ZodString>;
 const url = z.url().refine(value => /^https?:\/\//.test(value), "Use an http or https URL");
 const project = z.object({ name: z.string().min(1), tech: z.string(), category: z.string(), description: z.string(), note: z.string().optional(), team: z.string().optional(), process: z.array(z.string()).optional(), hideInPdf: z.boolean().optional(), repo: url, proof: url.optional(), proofType: z.string().optional() });
@@ -25,7 +25,7 @@ const sideProject = z.object({
   ground: colour,
   slides: z.array(storySlide).min(1),
 });
-const sideLabelKeys = ["openStory", "screens", "storyLabel", "close", "next", "previous", "nextProject", "previousProject", "pause", "play", "slideOf", "cta", "liveCta", "progress"] as const;
+const sideLabelKeys = ["openStory", "screens", "storyLabel", "close", "next", "previous", "nextProject", "previousProject", "pause", "play", "slideOf", "cta", "ctaShort", "liveCta", "progress"] as const;
 const sideLabels = Object.fromEntries(sideLabelKeys.map(key => [key, z.string().min(1)])) as Record<typeof sideLabelKeys[number], z.ZodString>;
 export const resumeSchema = z.object({
   $schema: z.string().optional(),

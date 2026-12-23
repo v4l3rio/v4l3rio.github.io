@@ -64,7 +64,9 @@
     "downloadError": "Non sono riuscito a generare il CV. Riprova tra un attimo.",
     "contentError": "Non sono riuscito ad aggiornare i contenuti. Prova a ricaricare la pagina.",
     "howIWorked": "Come ho lavorato",
-    "filterByTech": "Filtra per tecnologia"
+    "filterByTech": "Filtra per tecnologia",
+    "showMore": "Leggi tutto",
+    "showLess": "Mostra meno"
   },
   "person": {
     "name": "Valerio Di Zio",
@@ -253,6 +255,7 @@
       "play": "Riprendi la storia",
       "slideOf": "{name}, slide {current} di {total}",
       "cta": "Vedi il progetto completo",
+      "ctaShort": "Il progetto",
       "liveCta": "Apri paddly.it",
       "progress": "Avanzamento della storia"
     },

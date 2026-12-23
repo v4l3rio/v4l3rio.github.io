@@ -66,8 +66,10 @@
       <button type="button" class="btn btn-small" data-live-toggle="big" data-pause="Pause" data-resume="Resume" data-start="Start the demo">Pause</button>
     </div>
     <div class="live live-big" id="bigdash" data-bleed data-live="big" data-flag="Yellow flag" data-src="/telemetria/demo/index.html?demo=1&amp;embed=1&amp;flag=none&amp;t=38" data-src-forza="/telemetria/demo/index.html?demo=1&amp;embed=1&amp;flag=none&amp;t=38&amp;game=forza" data-title="Telemetria dashboard running on simulated data">
+      <div class="lens">
       <img src="/telemetria/media/f1-landscape.webp" width="2745" height="1236" alt="The Telemetria dashboard in F1: speed 71 km/h, gear 3, delta +0.763 s, sectors, tyres, DRS, ERS and fuel" data-f1="/telemetria/media/f1-landscape.webp" data-forza="/telemetria/media/forza-landscape.webp" data-alt-f1="The Telemetria dashboard in F1: speed 71 km/h, gear 3, delta +0.763 s, sectors, tyres, DRS, ERS and fuel" data-alt-forza="The Telemetria dashboard in Forza Horizon 6: speed 206 km/h, gear 5, delta +0.379 s, tyre temperatures" loading="lazy">
       <svg class="zones-svg" viewBox="0 0 915 412" aria-hidden="true"><path class="dim" fill-rule="evenodd" d=""/><g class="frames"></g></svg>
+      </div>
     </div>
     <div class="zones" role="group" aria-label="Parts of the dashboard">
       <button type="button" data-zone="speed" aria-pressed="false">Speed and gear</button>
@@ -135,7 +137,7 @@
         <button type="button" class="play" data-play data-on="Pause" data-off="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Play</span></button>
         <p class="sample">A sample with five phrases, in Italian</p>
       </div>
-      <ol class="segs" aria-label="The five phrases">
+      <ol class="segs" data-bleed data-strip aria-label="The five phrases">
         <li><button type="button" data-seg data-from="0.0" data-to="1.95"><span class="seg-it" lang="it">Ruote bloccate, rilascia un po' il freno.</span><span class="seg-tr">Wheels locked, ease off the brake.</span></button></li>
         <li><button type="button" data-seg data-from="2.71" data-to="5.53"><span class="seg-it" lang="it">Frenata anticipata in curva quattro, frena venti metri dopo.</span><span class="seg-tr">Early braking at turn four, brake twenty metres later.</span></button></li>
         <li><button type="button" data-seg data-from="6.24" data-to="8.53"><span class="seg-it" lang="it">Bandiera gialla, rallenta e non sorpassare.</span><span class="seg-tr">Yellow flag, slow down and do not overtake.</span></button></li>
@@ -162,6 +164,7 @@
       </ol>
     </div>
 
+    <div class="after" data-bleed data-strip aria-label="When it speaks">
     <div class="when">
       <h3>When it speaks</h3>
       <ul>
@@ -175,6 +178,7 @@
       <img src="/telemetria/media/f1-summary.webp" width="2745" height="1236" alt="The session summary: 8 laps, best 1:31.870, and the three corners where time is lost, each with its fix" loading="lazy">
       <figcaption><h3>After the session</h3><p>The summary lines up the three corners where you lose the most time, each with its fix.</p></figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -191,7 +195,7 @@
       <li class="eng"><span class="who">Claudio</span><p lang="it">«Ricevuto, solo l'essenziale.»</p><p class="tr">Copy, essentials only.</p></li>
     </ol>
     <figure class="eng-shot"><img src="/telemetria/media/engineer.webp" width="2745" height="1236" alt="The dashboard with the engineer on: a radio box shows the question and the answer" loading="lazy"></figure>
-    <dl class="cl-facts">
+    <dl class="cl-facts" data-bleed data-strip aria-label="Claudio">
       <div><dt>Name first</dt><dd>Only sentences that start with “Claudio” reach Claude. Everything else is dropped with no call.</dd></div>
       <div><dt>Your own key</dt><dd>You need a Claude API key. The Mac draws it as a QR code, the phone reads it and keeps it to itself.</dd></div>
       <div><dt>You pick the model</dt><dd>You decide which Claude model answers. The limit is 40 calls a minute.</dd></div>
@@ -208,7 +212,7 @@
     </div>
     <div class="line">
       <div class="rail" aria-hidden="true"><i class="fill"></i><span class="pulse"><b></b></span></div>
-      <ol>
+      <ol data-bleed data-strip aria-label="From packet to voice">
         <li><strong>Xbox Series S</strong><p>The game sends UDP packets, at 30 or 60 Hz in F1.</p></li>
         <li><strong>Home Wi-Fi</strong><p>Port 20777 for F1, port 5300 for Forza.</p></li>
         <li><strong>Phone</strong><p>A Kotlin app reads the packets and updates the dashboard.</p></li>

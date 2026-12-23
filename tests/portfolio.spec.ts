@@ -22,7 +22,20 @@ for (const language of ["en", "it"] as const) {
           escaped: [...document.querySelectorAll("body *")].filter(element => {
             const rect = element.getBoundingClientRect();
             return rect.width > 0 && (rect.right > innerWidth + 1 || rect.left < -1);
+          }).filter(element => {
+            // Phone swipe strips: their items sit off to the side on purpose. Only inside a named strip that
+            // really scrolls; the strip itself is still checked, and its reach is checked just below.
+            const strip = element.parentElement?.closest(".toolkit-strip, .project-list, .credential-strip, .tech-filter-group");
+            return !(strip && getComputedStyle(strip).overflowX === "auto");
           }).map(element => element.tagName + "." + element.className),
+          unreachable: [...document.querySelectorAll<HTMLElement>(".toolkit-strip, .project-list, .credential-strip, .tech-filter-group")]
+            .filter(strip => getComputedStyle(strip).overflowX === "auto").filter(strip => {
+              const items = strip.matches(".toolkit-strip") ? strip.querySelectorAll("dl > div") : strip.children;
+              strip.scrollTo({ left: strip.scrollWidth, behavior: "instant" });
+              const last = items[items.length - 1].getBoundingClientRect(), box = strip.getBoundingClientRect();
+              strip.scrollTo({ left: 0, behavior: "instant" });
+              return last.right > box.right + 1 || last.left < box.left - 1;
+            }).map(strip => strip.className),
           tinyTargets: [...document.querySelectorAll("a, button")].filter(element => {
             const r = element.getBoundingClientRect();
             return r.width > 0 && r.height > 0 && !element.classList.contains("skip-link") && r.height < 43.9;
@@ -30,6 +43,7 @@ for (const language of ["en", "it"] as const) {
         }));
         expect(geometry.page).toBe(geometry.viewport);
         expect(geometry.escaped).toEqual([]);
+        expect(geometry.unreachable).toEqual([]);
         expect(geometry.tinyTargets).toEqual([]);
         const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
         expect(result.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
@@ -200,6 +214,56 @@ test("prerendered content remains useful without JavaScript", async ({ browser, 
   }
   await context.close();
 });
+
+for (const language of ["en", "it"] as const) {
+  for (const width of [320, 390, 430]) {
+    test(`${language}: at ${width}px entries fold, open again, and the filter opens its matches`, async ({ page }) => {
+      const t = copy[language];
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(language === "it" ? "/it/" : "/");
+      const job = page.locator("#work-go-reply");
+      const more = job.getByRole("button", { name: new RegExp(`^${t.showMore}\\s*: Go Reply$`) });
+      await expect(more).toHaveAttribute("aria-expanded", "false");
+      await expect(job.locator(".job-stack")).toBeHidden();
+      await expect(job.locator(".callout")).toBeHidden();
+      // The main action is on the first screen.
+      await expect(page.getByRole("link", { name: t.download, exact: true })).toBeInViewport({ ratio: 1 });
+      await expect(page.locator(".story-ring").first()).toBeInViewport();
+
+      await page.getByRole("radio", { name: "PyTorch", exact: true }).click();
+      await page.locator('.tech-filter-status a[href="#project-nesgen"]').click();
+      await expect(page.locator("#project-nesgen")).toBeInViewport();
+      await expect(page.locator("#project-nesgen mark").first()).toBeVisible();
+      await expect(page.locator("#project-nesgen .fold-toggle")).toHaveAttribute("aria-expanded", "true");
+      await expect(job.locator(".job-stack")).toBeHidden();
+      await page.getByRole("radio", { name: "PyTorch", exact: true }).click();
+      await expect(page.locator("#project-nesgen .fold-toggle")).toHaveAttribute("aria-expanded", "false");
+
+      for (const toggle of await page.locator(".fold-toggle").all()) await toggle.click();
+      await expect(job.locator(".job-stack")).toBeVisible();
+      await expect(job.locator(".callout")).toBeVisible();
+      await expect(page.locator(".hero-profile p").last()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const small = await page.locator(".fold-toggle").evaluateAll(els => els.filter(e => e.getBoundingClientRect().height < 43.9).length);
+      expect(small).toBe(0);
+      await page.waitForTimeout(500); // what was just opened fades in: contrast is read once it has settled
+      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      expect(result.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
+      await job.getByRole("button", { name: new RegExp(`^${t.showLess}\\s*: Go Reply$`) }).click();
+      await expect(job.locator(".job-stack")).toBeHidden();
+    });
+  }
+
+  test(`${language}: without JavaScript a phone shows everything, with nothing folded`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await page.goto(`http://127.0.0.1:4173${language === "it" ? "/it/" : "/"}`);
+    await expect(page.locator(".fold-toggle")).toHaveCount(0);
+    for (const selector of ["#work-go-reply .job-stack", "#work-go-reply .callout", "#project-fairlib .callout", ".hero-profile p >> nth=2"]) await expect(page.locator(selector).first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+    await context.close();
+  });
+}
 
 test("zoom and reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
